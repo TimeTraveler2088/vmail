@@ -50,6 +50,15 @@ export function createAuth(env: Env, creatingFor?: string) {
       session: {
         create: {
           before: async (session) => {
+            if (
+              (
+                await env.ACCESS.getByName(
+                  "user:" + session.userId,
+                ).accessState()
+              ).banned
+            )
+              throw new APIError("FORBIDDEN", { message: "Account is banned" });
+
             const [dbUser] = await drizzle(env.DB)
               .select({ email: schema.user.email })
               .from(schema.user)
@@ -60,14 +69,6 @@ export function createAuth(env: Env, creatingFor?: string) {
                 message: "Access denied: administrator only",
               });
             }
-            if (
-              (
-                await env.ACCESS.getByName(
-                  "user:" + session.userId,
-                ).accessState()
-              ).banned
-            )
-              throw new APIError("FORBIDDEN", { message: "Account is banned" });
           },
         },
       },
