@@ -5,6 +5,7 @@ import { useConfig } from "../hooks/useConfig";
 import { ApiReference } from "../components/ApiReference";
 import { CopyButton } from "../components/CopyButton";
 import { LoginDialog, useAccount } from "../components/Account";
+
 export function ApiDocs() {
   const config = useConfig(),
     { i18n } = useTranslation(),
@@ -42,6 +43,40 @@ export function ApiDocs() {
       zh ? "删除邮件" : "Delete a message",
     ],
   ];
+
+  const quotas = [
+    [
+      zh ? "API 请求频率" : "API rate limit",
+      zh
+        ? "20 次 / 分钟（单账号所有 Key 共享）"
+        : "20 requests / minute (shared across all keys)",
+    ],
+    [
+      zh ? "API 每日额度" : "API daily quota",
+      zh
+        ? "260 次 / 天（单账号所有 Key 共享，UTC 00:00 重置）"
+        : "260 requests / day (shared across all keys, resets at UTC 00:00)",
+    ],
+    [
+      zh ? "邮箱数量限额" : "Mailbox limits",
+      zh
+        ? "每日最多创建 5 个；最多同时启用 10 个有效邮箱"
+        : "Up to 5 created / day; up to 10 active mailboxes at once",
+    ],
+    [
+      zh ? "收信限额" : "Inbound limits",
+      zh
+        ? "单邮箱 30 封 / 天；单封最大 128 KiB（131,072 字节）"
+        : "30 messages / day per mailbox; max 128 KiB (131,072 bytes) per message",
+    ],
+    [
+      zh ? "发信限额" : "Outbound limits",
+      zh
+        ? "单账号 3 封 / 分钟、10 封 / 天；单 IP 10 封 / 分钟（发信功能暂未开放）"
+        : "3 / minute and 10 / day per account; 10 / minute per IP (outbound sending is currently unavailable)",
+    ],
+  ];
+
   return (
     <main className="public-docs mx-auto w-full max-w-5xl px-5 pb-20 pt-28 text-white md:px-10">
       <div className="mb-10">
@@ -56,8 +91,8 @@ export function ApiDocs() {
         <div className="flex flex-wrap items-center gap-4 rounded-xl border border-zinc-700 p-5">
           <p className="flex-1 text-sm text-zinc-400">
             {zh
-              ? "登录后可免费创建 API Key，每个账号最多 3 个。"
-              : "Sign in to create up to 3 free API keys."}
+              ? "登录后可免费创建 API Key，每个账号最多 3 个，共享每日 260 次调用与 5 个新建邮箱额度。"
+              : "Sign in to create up to 3 free API keys sharing 260 daily requests and 5 new mailboxes per day."}
           </p>
           {account ? (
             <Link
@@ -130,16 +165,35 @@ export function ApiDocs() {
         </div>
         <p className="text-sm leading-7 text-zinc-400">
           {zh
-            ? "创建请求支持 localPart、domain、expiresIn（60–86400 秒）。邮箱属于账号，3 个 Key 均可访问。列表最多返回 50 封摘要，使用 pagination.nextCursor 获取下一页，不提供总数和页码。"
-            : "Creation accepts localPart, domain and expiresIn (60–86400 seconds). Mailboxes belong to your account and are accessible with any of your 3 keys. Lists return up to 50 summaries; pass pagination.nextCursor for the next page. Total counts and page numbers are not returned."}
+            ? "创建请求支持 localPart、domain、expiresIn（60–86400 秒）。邮箱属于账号，3 个 Key 均可访问，同时最多保持 10 个有效邮箱。列表最多返回 50 封摘要，使用 pagination.nextCursor 获取下一页，不提供总数和页码。"
+            : "Creation accepts localPart, domain and expiresIn (60–86400 seconds). Mailboxes belong to your account (up to 10 active at once) and are accessible with any of your 3 keys. Lists return up to 50 summaries; pass pagination.nextCursor for the next page. Total counts and page numbers are not returned."}
         </p>
         <div className="rounded-xl border border-zinc-700 p-5 text-sm leading-7 text-zinc-400">
-          <h3 className="mb-2 font-medium text-white">
+          <h3 className="mb-3 font-medium text-white">
             {zh ? "额度与轮询" : "Quotas and polling"}
           </h3>
-          {zh
-            ? "收到 429 时遵守 Retry-After，收到 503 时暂停并退避。建议从每 60 秒轮询开始，空闲时逐步放慢。失败请求也可能占用额度，全站达到每日容量后会暂时暂停服务。每个邮箱每日最多接收 100 封、单封不超过 256 KiB。"
-            : "Respect Retry-After on 429 and back off on 503. Start polling every 60 seconds and slow down when idle. Failed requests may consume quota. Service pauses when global daily capacity is reached. Each mailbox accepts up to 100 messages per day, at most 256 KiB each."}
+          <div className="mb-4 overflow-x-auto rounded-lg border border-zinc-800">
+            <table className="w-full text-left text-sm">
+              <tbody>
+                {quotas.map(([label, value]) => (
+                  <tr
+                    key={label}
+                    className="border-t border-zinc-800 first:border-t-0"
+                  >
+                    <td className="whitespace-nowrap p-3 font-medium text-zinc-200">
+                      {label}
+                    </td>
+                    <td className="p-3 text-zinc-400">{value}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p>
+            {zh
+              ? "收到 429 时遵守 Retry-After，收到 503 时暂停并退避。建议从每 15–30 秒轮询开始，空闲时逐步放慢。失败请求也可能占用额度，全站达到每日容量后会暂时暂停服务。"
+              : "Respect Retry-After on 429 and back off on 503. Start polling every 15–30 seconds and slow down when idle. Failed requests may consume quota, and service pauses temporarily once global daily capacity is reached."}
+          </p>
         </div>
       </section>
       <ApiReference zh={zh} domain={config.emailDomain?.[0] || "example.com"} />
