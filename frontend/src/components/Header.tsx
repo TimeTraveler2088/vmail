@@ -25,7 +25,7 @@ export function Header() {
 
   return (
     <header className="public-header">
-      <div className="public-header-inner">
+      <div className="public-header-inner" style={{ maxWidth: "none" }}>
         <Link to="/" className="public-brand">
           <span>
             <Icon name="mail" size={20} />
