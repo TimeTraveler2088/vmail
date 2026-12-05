@@ -2,10 +2,21 @@ import { APIError } from "better-auth/api";
 import { betterAuth } from "better-auth";
 import { apiKey } from "@better-auth/api-key";
 import { drizzleAdapter } from "@better-auth/drizzle-adapter";
+import { eq } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/d1";
 import * as schema from "./auth-schema";
 import type { Env } from "./index";
 import { generateUserKey, hashToken } from "./key-token";
+
+function isAllowedEmail(env: Env, email?: string | null): boolean {
+  if (!email) return false;
+  const allowed = (env.ADMIN_EMAILS ?? "")
+    .split(",")
+    .map((item) => item.trim().toLowerCase())
+    .filter(Boolean);
+  return allowed.includes(email.trim().toLowerCase());
+}
+
 export function authReady(env: Env) {
   return Boolean(
     env.BETTER_AUTH_SECRET &&
@@ -17,6 +28,7 @@ export function authReady(env: Env) {
       env.GOOGLE_CLIENT_SECRET,
   );
 }
+
 export function createAuth(env: Env, creatingFor?: string) {
   return betterAuth({
     baseURL: env.BETTER_AUTH_URL,
@@ -24,9 +36,30 @@ export function createAuth(env: Env, creatingFor?: string) {
     secret: env.BETTER_AUTH_SECRET,
     database: drizzleAdapter(drizzle(env.DB), { provider: "sqlite", schema }),
     databaseHooks: {
+      user: {
+        create: {
+          before: async (user) => {
+            if (!isAllowedEmail(env, user.email)) {
+              throw new APIError("FORBIDDEN", {
+                message: "Registration is restricted to administrators",
+              });
+            }
+          },
+        },
+      },
       session: {
         create: {
           before: async (session) => {
+            const [dbUser] = await drizzle(env.DB)
+              .select({ email: schema.user.email })
+              .from(schema.user)
+              .where(eq(schema.user.id, session.userId))
+              .limit(1);
+            if (!dbUser || !isAllowedEmail(env, dbUser.email)) {
+              throw new APIError("FORBIDDEN", {
+                message: "Access denied: administrator only",
+              });
+            }
             if (
               (
                 await env.ACCESS.getByName(
