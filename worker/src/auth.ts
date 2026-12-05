@@ -49,7 +49,7 @@ export function createAuth(env: Env, creatingFor?: string) {
       },
       session: {
         create: {
-          before: async (session) => {
+          before: async (session, ctx) => {
             if (
               (
                 await env.ACCESS.getByName(
@@ -59,15 +59,17 @@ export function createAuth(env: Env, creatingFor?: string) {
             )
               throw new APIError("FORBIDDEN", { message: "Account is banned" });
 
-            const [dbUser] = await drizzle(env.DB)
-              .select({ email: schema.user.email })
-              .from(schema.user)
-              .where(eq(schema.user.id, session.userId))
-              .limit(1);
-            if (!dbUser || !isAllowedEmail(env, dbUser.email)) {
-              throw new APIError("FORBIDDEN", {
-                message: "Access denied: administrator only",
-              });
+            if (ctx?.request) {
+              const [dbUser] = await drizzle(env.DB)
+                .select({ email: schema.user.email })
+                .from(schema.user)
+                .where(eq(schema.user.id, session.userId))
+                .limit(1);
+              if (!dbUser || !isAllowedEmail(env, dbUser.email)) {
+                throw new APIError("FORBIDDEN", {
+                  message: "Access denied: administrator only",
+                });
+              }
             }
           },
         },
