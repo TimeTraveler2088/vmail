@@ -3,24 +3,38 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Turnstile } from "@marsidev/react-turnstile";
 import { useTranslation } from "react-i18next";
 import Cookies from "js-cookie";
+import { Link } from "react-router-dom";
 // feat: 导入全局 toast
 import { toast } from "react-hot-toast";
 
 import { SiteStats } from "../components/SiteStats";
 import { MailList } from "../components/MailList.tsx";
 import { CopyButton } from "../components/CopyButton.tsx";
+// feat: 导入 loginByPassword
 import {
   getEmails,
   getEmailById,
   getMailboxMeta,
   deleteEmails,
+  loginByPassword,
   refreshMailboxToken,
   verifyTurnstile,
 } from "../services/api.ts";
 import { useConfig } from "../hooks/useConfig.ts";
+// feat: 导入加密函数
 
+
+// feat: 导入密码模态框和相关 hook
+import { usePasswordModal } from "../components/password.tsx";
 import PasswordIcon from "../components/icons/Password.tsx";
 import Close from "../components/icons/Close.tsx"; // 导入关闭图标
+
+// 图标导入
+import ShieldCheck from "../components/icons/ShieldCheck.tsx";
+import CodeBracketIcon from "../components/icons/CodeBracket.tsx";
+import ServerIcon from "../components/icons/ServerIcon.tsx";
+import ApiIcon from "../components/icons/ApiIcon.tsx";
+import GlobeAltIcon from "../components/icons/GlobeAltIcon.tsx";
 
 // refactor: 将导入从 'database' 包更改为本地的类型定义文件
 import type { Email } from "../database_types.ts";
@@ -70,6 +84,10 @@ export function Home() {
     const hasShown = localStorage.getItem("nbility_promo_shown");
     return !hasShown; // 如果没显示过，则自动弹出
   });
+
+  // feat: 初始化密码模态框
+  const { PasswordModal, setShowPasswordModal } = usePasswordModal();
+  const [isLoggingIn, setIsLoggingIn] = useState(false);
 
   // feat: 初始化发件弹窗
   const { SenderModal, setShowSenderModal } = useSenderModal(
@@ -223,6 +241,8 @@ export function Home() {
     }
 
     prevEmailsLength.current = emails.length;
+    // }, [emails, address, hasReceivedEmail]); // 依赖项包含 emails, address 和 hasReceivedEmail 以响应所有相关变化
+    // feat: 添加 expiryTimestamp 到依赖项
   }, [emails, address, hasReceivedEmail, expiryTimestamp]);
 
   // 创建新邮箱地址的处理函数
@@ -332,6 +352,36 @@ export function Home() {
     deleteMutation.mutate(ids);
   };
 
+  // feat: 处理密码登录的函数
+  // fix: 移除登录时的 turnstile token 校验逻辑
+  const handleLogin = async (password: string) => {
+    setIsLoggingIn(true);
+    try {
+      // fix: 调用更新后的 loginByPassword 函数，不再传递 token
+      const data = await loginByPassword(password);
+      // feat: 登录成功后也设置过期时间戳
+      const now = Date.now();
+      const expires = now + 24 * 60 * 60 * 1000;
+      Cookies.set("userMailbox", data.address, { expires: 1 });
+      Cookies.set("emailExpiry", expires.toString(), { expires: 1 });
+      if (data.mailboxToken) {
+        Cookies.set("mailboxToken", data.mailboxToken, { expires: 1 });
+      } else {
+        Cookies.remove("mailboxToken");
+      }
+      setAddress(data.address);
+      setMailboxToken(data.mailboxToken || "");
+      setExpiryTimestamp(expires); // 更新状态
+      setShowPasswordModal(false); // 关闭模态框
+      toast.success(t("Login successful"));
+    } catch (error: any) {
+      // fix: 使用 i18n 翻译错误信息
+      toast.error(`${t("Login failed")}: ${t(error.message)}`);
+    } finally {
+      setIsLoggingIn(false);
+    }
+  };
+
   // feat: 获取密码（基于当前邮箱地址和 COOKIES_SECRET 加密）
   const getPassword = () => mailboxToken;
   const handleSelectEmail = async (email: Email) => {
@@ -351,6 +401,7 @@ export function Home() {
 
   return (
     <div className="home-workspace">
+      <PasswordModal onLogin={handleLogin} isLoggingIn={isLoggingIn} />
       <SenderModal />
       {selectedEmail && (
         <InfoModal
@@ -459,6 +510,45 @@ export function Home() {
         </InfoModal>
       )}
       <div className="home-sidebar flex flex-col text-white items-start gap-2">
+        {/* 左侧信息面板 */}
+        <div className="w-full mb-4 md:max-w-[350px] shrink-0 group group-hover:before:duration-500 group-hover:after:duration-500 after:duration-500 hover:border-cyan-600 hover:before:[box-shadow:_20px_20px_20px_30px_#438461] duration-500 before:duration-500 hover:duration-500 hover:after:-right-8 hover:before:right-12 hover:before:-bottom-8 hover:before:blur origin-left hover:decoration-2 relative bg-neutral-800 border text-left p-4 rounded-lg overflow-hidden border-cyan-50/20 before:absolute before:w-12 before:h-12 before:content[''] before:right-1 before:top-1 before:z-10 before:bg-emerald-700 before:rounded-full before:blur-lg  after:absolute after:z-10 after:w-20 after:h-20 after:content['']  after:bg-lime-200 after:right-8 after:top-3 after:rounded-full after:blur-lg">
+          <h1 className="text-gray-50 text-xl font-bold mb-3 group-hover:text-cyan-500 duration-500">
+            {t("Virtual Temporary Email")}
+          </h1>
+          {config.showAff && (
+            <button
+              type="button"
+              onClick={() => setShowPromoModal(true)}
+              className="mb-6 text-left text-sm text-cyan-400 hover:text-cyan-300 transition-colors underline underline-offset-4 decoration-cyan-500/60">
+              Vmail & Nbility 联动注册送 Claude Code、Codex 免费额度
+            </button>
+          )}
+          <div className="flex flex-col gap-4 text-sm text-gray-200">
+            <a
+              href="https://github.com/oiov/vmail"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center after:content-['↗'] gap-1.5 hover:text-cyan-400 transition-colors cursor-pointer">
+              <CodeBracketIcon className="size-5 text-blue-400" />{" "}
+              {t("Open Source")}
+            </a>
+            <div className="flex items-center gap-1.5">
+              <ServerIcon className="size-5 text-blue-400" />
+              {t("Stable - 1M+ emails processed")}
+            </div>
+            <Link
+              to="/api-docs"
+              className="flex items-center after:content-['↗'] gap-1.5 hover:text-cyan-400 transition-colors cursor-pointer">
+              <ApiIcon className="size-5 text-blue-400" />
+              {t("Open RESTful API")}
+            </Link>
+            <div className="flex items-center gap-1.5">
+              <GlobeAltIcon className="size-5 text-blue-400" />
+              {t("Multi-domain configurable")}
+            </div>
+          </div>
+        </div>
+
         {/* 根据是否存在邮箱地址显示不同内容 */}
         {address ? (
           <div className="w-full md:max-w-[350px] mb-4">
@@ -517,6 +607,12 @@ export function Home() {
               className="py-2.5 rounded-md w-full bg-cyan-600 hover:opacity-90 disabled:cursor-not-allowed disabled:bg-zinc-500">
               {t("Create temporary email")}
             </button>
+            <p
+              className="mt-4 text-sm text-cyan-500 cursor-pointer"
+              onClick={() => setShowPasswordModal(true)}>
+              <PasswordIcon className="inline-block w-4 h-4 mr-2" />
+              {t("Have a password? Login.")}
+            </p>
           </div>
         )}
       </div>
