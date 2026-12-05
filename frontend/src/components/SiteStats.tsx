@@ -3,8 +3,6 @@ import { useTranslation } from "react-i18next";
 import { getSiteStats, type SiteStats as SiteStatsType } from "../services/api";
 import MailIcon from "./icons/MailIcon";
 import UserCircleIcon from "./icons/UserCircleIcon";
-import ApiIcon from "./icons/ApiIcon";
-import ServerIcon from "./icons/ServerIcon";
 
 // vmail.dev 域名的历史数据基础值
 const VMAIL_DEV_BASE_STATS = {
@@ -90,8 +88,11 @@ export function SiteStats() {
   if (loading) {
     return (
       <div className="site-stats">
-        <div className="site-stats-grid animate-pulse">
-          {[...Array(4)].map((_, i) => (
+        <div
+          className="site-stats-grid animate-pulse"
+          style={{ gridTemplateColumns: "repeat(2, minmax(0, 1fr))" }}
+        >
+          {[...Array(2)].map((_, i) => (
             <div key={i} className="h-20 bg-zinc-700/50 rounded-lg"></div>
           ))}
         </div>
@@ -105,7 +106,10 @@ export function SiteStats() {
 
   return (
     <div className="site-stats">
-      <div className="site-stats-grid">
+      <div
+        className="site-stats-grid"
+        style={{ gridTemplateColumns: "repeat(2, minmax(0, 1fr))" }}
+      >
         <StatCard
           icon={<UserCircleIcon className="w-5 h-5 text-cyan-400" />}
           label={t("Addresses Created")}
@@ -118,20 +122,9 @@ export function SiteStats() {
           value={stats.totals.totalEmailsReceived}
           color="bg-cyan-500/10"
         />
-        <StatCard
-          icon={<ApiIcon className="w-5 h-5 text-cyan-400" />}
-          label={t("API Keys Created")}
-          value={stats.totals.totalApiKeysCreated}
-          color="bg-cyan-500/10"
-        />
-        <StatCard
-          icon={<ServerIcon className="w-5 h-5 text-cyan-400" />}
-          label={t("API Calls")}
-          value={stats.totals.totalApiCalls}
-          color="bg-cyan-500/10"
-        />
       </div>
-
     </div>
+  );
+}
   );
 }
