@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
-import { Link, useLocation } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { useConfig } from "../hooks/useConfig";
 
 export interface Account {
@@ -175,15 +175,7 @@ export function AccountButton() {
   const { data: account } = useAccount(),
     [open, setOpen] = useState(false),
     { i18n } = useTranslation(),
-    zh = i18n.language.startsWith("zh"),
-    location = useLocation();
-
-  useEffect(() => {
-    const params = new URLSearchParams(location.search);
-    if (params.get("login") === "1" || location.hash === "#login") {
-      setOpen(true);
-    }
-  }, [location]);
+    zh = i18n.language.startsWith("zh");
 
   return (
     <>
@@ -195,7 +187,12 @@ export function AccountButton() {
           {zh ? "控制台" : "Dashboard"}
           <span>↗</span>
         </Link>
-      ) : null}
+      ) : (
+        <button className="public-account-button" onClick={() => setOpen(true)}>
+          {zh ? "登录 / 注册" : "Sign in"}
+          <span>→</span>
+        </button>
+      )}
       <LoginDialog open={open} onClose={() => setOpen(false)} />
     </>
   );
