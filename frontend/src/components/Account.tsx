@@ -1,14 +1,16 @@
 import { useEffect, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { useConfig } from "../hooks/useConfig";
+
 export interface Account {
   id: string;
   name: string;
   email: string;
   role: string;
 }
+
 export async function accountRequest<T>(
   path: string,
   init?: RequestInit,
@@ -22,6 +24,7 @@ export async function accountRequest<T>(
     throw new Error(data.error?.message ?? data.message ?? "Request failed");
   return data as T;
 }
+
 export function useAccount() {
   const config = useConfig();
   return useQuery({
@@ -37,6 +40,7 @@ export function useAccount() {
     },
   });
 }
+
 export function LoginDialog({
   open,
   onClose,
@@ -50,10 +54,12 @@ export function LoginDialog({
     dialog = useRef<HTMLDialogElement>(null);
   const [busy, setBusy] = useState(""),
     [error, setError] = useState("");
+
   useEffect(() => {
     if (open) dialog.current?.showModal();
     else dialog.current?.close();
   }, [open]);
+
   const signIn = async (provider: "github" | "google") => {
     setBusy(provider);
     setError("");
@@ -83,6 +89,7 @@ export function LoginDialog({
       setBusy("");
     }
   };
+
   return (
     <dialog
       ref={dialog}
@@ -106,7 +113,7 @@ export function LoginDialog({
           @
         </div>
         <h2 id="login-title" className="text-2xl font-semibold">
-          {zh ? "登录 Vmail" : "Sign in to Vmail"}
+          {zh ? "登录 AI ARK" : "Sign in to AI ARK"}
         </h2>
         <p className="mb-7 mt-3 text-sm leading-6 text-zinc-400">
           {zh
@@ -163,11 +170,21 @@ export function LoginDialog({
     </dialog>
   );
 }
+
 export function AccountButton() {
   const { data: account } = useAccount(),
     [open, setOpen] = useState(false),
     { i18n } = useTranslation(),
-    zh = i18n.language.startsWith("zh");
+    zh = i18n.language.startsWith("zh"),
+    location = useLocation();
+
+  useEffect(() => {
+    const params = new URLSearchParams(location.search);
+    if (params.get("login") === "1" || location.hash === "#login") {
+      setOpen(true);
+    }
+  }, [location]);
+
   return (
     <>
       {account ? (
@@ -178,12 +195,7 @@ export function AccountButton() {
           {zh ? "控制台" : "Dashboard"}
           <span>↗</span>
         </Link>
-      ) : (
-        <button className="public-account-button" onClick={() => setOpen(true)}>
-          {zh ? "登录 / 注册" : "Sign in"}
-          <span>→</span>
-        </button>
-      )}
+      ) : null}
       <LoginDialog open={open} onClose={() => setOpen(false)} />
     </>
   );
