@@ -1,6 +1,11 @@
 import { AccountButton } from "./Account";
 import { Link, NavLink } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { useState } from "react";
+import { InfoModal } from "./InfoModal";
+import { About } from "../pages/About";
+import { Privacy } from "../pages/Privacy";
+import { Terms } from "../pages/Terms";
 import { Icon } from "../dashboard/Icon";
 import "./header.css";
 
@@ -20,45 +25,94 @@ const languages = [
 ];
 
 export function Header() {
-  const { i18n } = useTranslation(),
-    zh = i18n.language.startsWith("zh");
+  const { t, i18n } = useTranslation(),
+    zh = i18n.language.startsWith("zh"),
+    [about, setAbout] = useState(false),
+    [privacy, setPrivacy] = useState(false),
+    [terms, setTerms] = useState(false);
 
   return (
-    <header className="public-header">
-      <div className="public-header-inner" style={{ maxWidth: "none" }}>
-        <Link to="/" className="public-brand">
-          <span>
-            <Icon name="mail" size={20} />
-          </span>
-          AI ARK
-        </Link>
-        <nav
-          className="public-nav"
-          aria-label={zh ? "主导航" : "Main navigation"}
-        >
-          <NavLink to="/" end>
-            {zh ? "临时邮箱" : "Inbox"}
-          </NavLink>
-        </nav>
-        <div className="public-actions">
-          <select
-            aria-label={zh ? "选择语言" : "Language"}
-            value={
-              languages.some((l) => l.code === i18n.language)
-                ? i18n.language
-                : i18n.language.split("-")[0]
-            }
-            onChange={(e) => void i18n.changeLanguage(e.target.value)}
+    <>
+      <header className="public-header">
+        <div className="public-header-inner" style={{ maxWidth: "none" }}>
+          <Link to="/" className="public-brand">
+            <span>
+              <Icon name="mail" size={20} />
+            </span>
+            AI ARK
+          </Link>
+          <nav
+            className="public-nav"
+            aria-label={zh ? "主导航" : "Main navigation"}
           >
-            {languages.map((l) => (
-              <option value={l.code} key={l.code}>
-                {l.name}
-              </option>
-            ))}
-          </select>
-          <AccountButton />
+            <NavLink to="/" end>
+              {zh ? "临时邮箱" : "Inbox"}
+            </NavLink>
+            <NavLink to="/api-docs">{zh ? "API 文档" : "API docs"}</NavLink>
+            <details className="public-resources">
+              <summary>
+                {zh ? "资源" : "Resources"}
+                <svg
+                  className="resources-chevron"
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </summary>
+              <div>
+                <button type="button" onClick={() => setAbout(true)}>
+                  {t("About")}
+                </button>
+                <button type="button" onClick={() => setPrivacy(true)}>
+                  {t("Privacy")}
+                </button>
+                <button type="button" onClick={() => setTerms(true)}>
+                  {t("Terms")}
+                </button>
+              </div>
+            </details>
+          </nav>
+          <div className="public-actions">
+            <select
+              aria-label={zh ? "选择语言" : "Language"}
+              value={
+                languages.some((l) => l.code === i18n.language)
+                  ? i18n.language
+                  : i18n.language.split("-")[0]
+              }
+              onChange={(e) => void i18n.changeLanguage(e.target.value)}
+            >
+              {languages.map((l) => (
+                <option value={l.code} key={l.code}>
+                  {l.name}
+                </option>
+              ))}
+            </select>
+            <AccountButton />
+          </div>
         </div>
-      </div>
-    </header>
+      </header>
+      <InfoModal showModal={about} setShowModal={setAbout} title={t("About")}>
+        <About />
+      </InfoModal>
+      <InfoModal
+        showModal={privacy}
+        setShowModal={setPrivacy}
+        title={t("Privacy")}
+      >
+        <Privacy />
+      </InfoModal>
+      <InfoModal showModal={terms} setShowModal={setTerms} title={t("Terms")}>
+        <Terms />
+      </InfoModal>
+    </>
   );
 }
