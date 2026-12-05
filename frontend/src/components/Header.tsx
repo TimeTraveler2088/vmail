@@ -30,7 +30,7 @@ export function Header() {
           <span>
             <Icon name="mail" size={20} />
           </span>
-          Vmail
+          AI ARK
         </Link>
         <nav
           className="public-nav"
@@ -60,5 +60,7 @@ export function Header() {
         </div>
       </div>
     </header>
+  );
+}
   );
 }
