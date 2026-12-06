@@ -26,8 +26,8 @@ export function Privacy() {
       </h3>
       <p>
         {zh
-          ? "通过本服务接收的邮件将临时存储于 Cloudflare 数据中心，仅用于你在有效期内通过网页或本人 API Key 查阅。"
-          : "Emails received through our service are temporarily stored in Cloudflare data centers solely for retrieval via the web inbox or your authorized API keys during the active period."}
+          ? "通过本服务接收的邮件将临时存储于我们的服务器中，仅用于你在有效期内通过网页或本人 API Key 查阅。"
+          : "Emails received through our service are temporarily stored on our servers solely for retrieval via the web inbox or your authorized API keys during the active period."}
       </p>
 
       <h3 className="pt-2 text-lg font-bold text-white">
@@ -44,8 +44,8 @@ export function Privacy() {
       </h3>
       <p>
         {zh
-          ? "我们不会向任何第三方出售或出租你的数据。为防止恶意脚本与自动化刷量，本站会使用 Cloudflare 安全防护及必要的人机验证和频率限制机制。"
-          : "We never sell or rent your data to third parties. To prevent automated abuse, we use Cloudflare security protections along with rate limiting and captcha verification where enabled."}
+          ? "我们不会向任何第三方出售或出租你的数据。为防止恶意脚本与自动化刷量，本站会采取必要的安全防护、人机验证及频率限制机制。"
+          : "We never sell or rent your data to third parties. To prevent automated abuse, we apply necessary security protections along with rate limiting and captcha verification where enabled."}
       </p>
 
       <p className="border-t border-zinc-700/80 pt-3 text-xs text-zinc-400">
