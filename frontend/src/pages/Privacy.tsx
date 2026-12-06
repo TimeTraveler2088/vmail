@@ -1,118 +1,56 @@
-// 这个文件内容直接从您的 _h.privacy.tsx 迁移而来
+import { useTranslation } from "react-i18next";
+
 export function Privacy() {
+  const { i18n } = useTranslation();
+  const zh = i18n.language.startsWith("zh");
+
   return (
-    // 修复：移除 text-black 类，文本颜色将由父组件 InfoModal 控制
-    <div>
-      <div className="max-w-[1400px] ">
-        <p className="mt-8">
-          At Vmail.DEV, we value the privacy of our users and are committed to
-          protecting their personal information. This Privacy Policy outlines
-          the practices we follow regarding the collection, use, storage, and
-          deletion of data on our one-time email website.
-        </p>
+    <div className="space-y-4 text-sm leading-relaxed text-zinc-300">
+      <p>
+        {zh
+          ? "AIArk（aiark.cc）高度重视用户隐私保护。本隐私政策说明你在使用 AIArk 临时邮箱（mail.aiark.cc）及相关 API 服务时，我们如何收集、存储与清理数据。"
+          : "At AIArk (aiark.cc), we value your privacy. This Privacy Policy explains how data is collected, stored, and deleted when you use AIArk Temp Mail (mail.aiark.cc) and its API services."}
+      </p>
 
-        <h2 className="mt-8 text-2xl font-bold" id="Collection of Information">
-          1. Collection of Information
-        </h2>
-        <p className="mt-4">
-          We only collect and store an email name for the duration of the
-          session. This information is necessary to facilitate the functioning
-          of our one-time email service.
-        </p>
+      <h3 className="pt-2 text-lg font-bold text-white">
+        {zh ? "1. 信息收集" : "1. Collection of Information"}
+      </h3>
+      <p>
+        {zh
+          ? "网页端匿名使用临时邮箱无需填写任何个人信息，系统仅在有效会话期间保存临时邮箱地址及访问凭证。若你主动选择通过 GitHub 或 Google 登录以创建 API Key，我们仅保存用于身份识别与额度管理的必要基础信息（名称与邮箱地址）。"
+          : "Anonymous web usage requires no personal information; we only retain the temporary mailbox address and session token during the active session. If you choose to sign in via GitHub or Google for API keys, we only store minimal account details (name and email) needed for authentication and quota management."}
+      </p>
 
-        <h2 className="mt-8 text-2xl font-bold" id="Storage of Emails">
-          2. Storage of Emails
-        </h2>
-        <p className="mt-4">
-          All emails sent and received through our one-time email service are
-          temporarily stored in Cloudflare data centers. This storage is
-          essential for the proper delivery and retrieval of emails during the
-          active session.
-        </p>
+      <h3 className="pt-2 text-lg font-bold text-white">
+        {zh ? "2. 邮件存储" : "2. Storage of Emails"}
+      </h3>
+      <p>
+        {zh
+          ? "通过本服务接收的邮件将临时存储于 Cloudflare 数据中心，仅用于你在有效期内通过网页或本人 API Key 查阅。"
+          : "Emails received through our service are temporarily stored in Cloudflare data centers solely for retrieval via the web inbox or your authorized API keys during the active period."}
+      </p>
 
-        <h2 className="mt-8 text-2xl font-bold" id="Deletion of Emails">
-          3. Deletion of Emails
-        </h2>
-        <p className="mt-4">
-          Once an email expires, we ensure the complete deletion of the email
-          from our system. This means that all associated data, including the
-          email content and any related information, will be permanently removed
-          from our servers.
-        </p>
+      <h3 className="pt-2 text-lg font-bold text-white">
+        {zh ? "3. 邮件删除与自动销毁" : "3. Deletion of Emails"}
+      </h3>
+      <p>
+        {zh
+          ? "临时邮箱及邮件默认在 24 小时后过期。过期或手动删除后，相关邮件正文及关联数据将从系统中永久清除，无法恢复。"
+          : "Temporary mailboxes and messages expire after 24 hours by default. Once expired or manually deleted, all email content and associated data are permanently removed and cannot be recovered."}
+      </p>
 
-        <h2 className="mt-8 text-2xl font-bold" id="Data Security">
-          4. Data Security
-        </h2>
-        <p className="mt-4">
-          We take appropriate measures to protect the personal information and
-          emails stored on our website. However, it is important to note that no
-          method of data transmission or storage is completely secure. While we
-          strive to use commercially acceptable means to protect user data, we
-          cannot guarantee absolute security.
-        </p>
+      <h3 className="pt-2 text-lg font-bold text-white">
+        {zh ? "4. 数据安全与防滥用" : "4. Data Security & Abuse Prevention"}
+      </h3>
+      <p>
+        {zh
+          ? "我们不会向任何第三方出售或出租你的数据。为防止恶意脚本与自动化刷量，本站会使用 Cloudflare 安全防护及必要的人机验证和频率限制机制。"
+          : "We never sell or rent your data to third parties. To prevent automated abuse, we use Cloudflare security protections along with rate limiting and captcha verification where enabled."}
+      </p>
 
-        <h2 className="mt-8 text-2xl font-bold" id="Third-Party Services">
-          5. Third-Party Services
-        </h2>
-        <p className="mt-4">
-          We may use third-party services, such as Cloudflare, to assist in the
-          operation and maintenance of our website. These third-party services
-          may have access to certain user data, including email names and
-          content, solely for the purpose of providing their services. We ensure
-          that any third-party services we use are reputable and have
-          appropriate data protection measures in place.
-        </p>
-
-        <h2 className="mt-8 text-2xl font-bold" id="">
-          6. Information Sharing
-        </h2>
-        <p className="mt-4">
-          We do not share, sell, or disclose any personal information or email
-          content to third parties, except as required by law or as necessary to
-          protect our rights, property, or safety.
-        </p>
-
-        <h2 className="mt-8 text-2xl font-bold" id="Cookies">
-          7. Cookies
-        </h2>
-        <p className="mt-4">
-          We may use cookies to enhance the user experience on our website.
-          These cookies may collect non-personal information and are used solely
-          for website analytics and functionality purposes.
-        </p>
-
-        <h2 className="mt-8 text-2xl font-bold" id="Children's Privacy">
-          8. Children's Privacy
-        </h2>
-        <p className="mt-4">
-          Our website is not intended for use by individuals under the age of
-          13. We do not knowingly collect personal information from children. If
-          you believe that we may have inadvertently collected personal
-          information from a child under 13, please contact us immediately, and
-          we will take appropriate steps to delete such information.
-        </p>
-
-        <h2
-          className="mt-8 text-2xl font-bold"
-          id="Changes to the Privacy Policy">
-          9. Changes to the Privacy Policy
-        </h2>
-        <p className="mt-4">
-          We reserve the right to modify or update this Privacy Policy at any
-          time. Any changes made will be effective immediately upon posting the
-          revised Privacy Policy on our website. It is advisable to review this
-          Privacy Policy periodically for any updates.
-        </p>
-
-        <h2 className="mt-8 text-2xl font-bold" id="Contact Us">
-          10. Contact Us
-        </h2>
-        <p className="mt-4">
-          If you have any questions, concerns, or feedback regarding this
-          Privacy Policy or our website's privacy practices, please contact us.
-        </p>
-        <p className="mt-8">Last updated: 2024-03-15</p>
-      </div>
+      <p className="border-t border-zinc-700/80 pt-3 text-xs text-zinc-400">
+        {zh ? "最后更新：2027-01-01" : "Last updated: 2027-01-01"}
+      </p>
     </div>
   );
 }
