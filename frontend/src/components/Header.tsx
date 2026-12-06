@@ -1,7 +1,12 @@
 import { AccountButton } from "./Account";
 import { Link, NavLink } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { useState } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type PointerEvent as ReactPointerEvent,
+} from "react";
 import { InfoModal } from "./InfoModal";
 import { About } from "../pages/About";
 import { Privacy } from "../pages/Privacy";
@@ -40,6 +45,68 @@ export function Header() {
     [privacy, setPrivacy] = useState(false),
     [terms, setTerms] = useState(false);
 
+  const menuRef = useRef<HTMLDetailsElement>(null);
+  const closeTimerRef = useRef<number | null>(null);
+
+  const clearCloseTimer = () => {
+    if (closeTimerRef.current !== null) {
+      window.clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+  };
+
+  const closeMenu = () => {
+    clearCloseTimer();
+    if (menuRef.current) {
+      menuRef.current.open = false;
+    }
+  };
+
+  const handleMenuPointerEnter = (
+    e: ReactPointerEvent<HTMLDetailsElement>,
+  ) => {
+    clearCloseTimer();
+    if (e.pointerType === "mouse" && menuRef.current) {
+      menuRef.current.open = true;
+    }
+  };
+
+  const handleMenuPointerLeave = (
+    e: ReactPointerEvent<HTMLDetailsElement>,
+  ) => {
+    if (e.pointerType !== "mouse") return;
+    clearCloseTimer();
+    closeTimerRef.current = window.setTimeout(() => {
+      if (menuRef.current?.open) {
+        menuRef.current.open = false;
+      }
+    }, 200);
+  };
+
+  useEffect(() => {
+    const handlePointerDown = (e: PointerEvent) => {
+      if (
+        menuRef.current?.open &&
+        !menuRef.current.contains(e.target as Node)
+      ) {
+        closeMenu();
+      }
+    };
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        closeMenu();
+      }
+    };
+
+    document.addEventListener("pointerdown", handlePointerDown);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      clearCloseTimer();
+      document.removeEventListener("pointerdown", handlePointerDown);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, []);
+
   return (
     <>
       <header className="public-header">
@@ -60,9 +127,14 @@ export function Header() {
               {zh ? "临时邮箱" : "Inbox"}
             </NavLink>
             <NavLink to="/api-docs">{zh ? "API 文档" : "API docs"}</NavLink>
-            <details className="public-resources">
+            <details
+              ref={menuRef}
+              className="public-resources"
+              onPointerEnter={handleMenuPointerEnter}
+              onPointerLeave={handleMenuPointerLeave}
+            >
               <summary>
-                {zh ? "资源" : "Resources"}
+                {zh ? "更多" : "More"}
                 <svg
                   className="resources-chevron"
                   width="14"
@@ -79,13 +151,31 @@ export function Header() {
                 </svg>
               </summary>
               <div>
-                <button type="button" onClick={() => setAbout(true)}>
+                <button
+                  type="button"
+                  onClick={() => {
+                    closeMenu();
+                    setAbout(true);
+                  }}
+                >
                   {t("About")}
                 </button>
-                <button type="button" onClick={() => setPrivacy(true)}>
+                <button
+                  type="button"
+                  onClick={() => {
+                    closeMenu();
+                    setPrivacy(true);
+                  }}
+                >
                   {t("Privacy")}
                 </button>
-                <button type="button" onClick={() => setTerms(true)}>
+                <button
+                  type="button"
+                  onClick={() => {
+                    closeMenu();
+                    setTerms(true);
+                  }}
+                >
                   {t("Terms")}
                 </button>
               </div>
