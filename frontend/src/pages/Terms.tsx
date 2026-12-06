@@ -17,8 +17,8 @@ export function Terms() {
       </h3>
       <p>
         {zh
-          ? "AIArk 临时邮箱提供免注册虚拟收信与开发者 RESTful API 服务，支持多域名后缀切换，基于 Cloudflare 网络运行。临时邮箱仅适用于验证码接收与短期测试，请勿用于接收重要、长期保存或敏感的个人资料。"
-          : "AIArk Temp Mail provides disposable email reception and a developer RESTful API with multiple domain options on the Cloudflare network. It is intended for verification codes and short-term testing only—do not use it for critical, permanent, or sensitive communications."}
+          ? "AIArk 临时邮箱提供免注册虚拟收信与开发者 RESTful API 服务，支持多域名后缀切换。临时邮箱仅适用于验证码接收与短期测试，请勿用于接收重要、长期保存或敏感的个人资料。"
+          : "AIArk Temp Mail provides disposable email reception and a developer RESTful API with multiple domain options. It is intended for verification codes and short-term testing only—do not use it for critical, permanent, or sensitive communications."}
       </p>
 
       <h3 className="pt-2 text-lg font-bold text-white">
