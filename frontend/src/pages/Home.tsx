@@ -407,7 +407,7 @@ export function Home() {
   };
 
   const promoText = zh
-    ? "AI商城：Muse ChatGPT Gemini Claude Code Codex 账号、api、充值"
+    ? "AI商城：Muse、ChatGPT、Gemini、Claude Code、Codex、账号、api、充值"
     : "AI Store: Muse, ChatGPT, Gemini, Claude Code & Codex Accounts, API & Top-Up";
 
   return (
