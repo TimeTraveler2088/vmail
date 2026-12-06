@@ -1,12 +1,7 @@
 import { AccountButton } from "./Account";
 import { Link, NavLink } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import {
-  useEffect,
-  useRef,
-  useState,
-  type PointerEvent as ReactPointerEvent,
-} from "react";
+import { useEffect, useRef, useState } from "react";
 import { InfoModal } from "./InfoModal";
 import { About } from "../pages/About";
 import { Privacy } from "../pages/Privacy";
@@ -62,19 +57,11 @@ export function Header() {
     }
   };
 
-  const handleMenuPointerEnter = (
-    e: ReactPointerEvent<HTMLDetailsElement>,
-  ) => {
+  const handleMenuMouseEnter = () => {
     clearCloseTimer();
-    if (e.pointerType === "mouse" && menuRef.current) {
-      menuRef.current.open = true;
-    }
   };
 
-  const handleMenuPointerLeave = (
-    e: ReactPointerEvent<HTMLDetailsElement>,
-  ) => {
-    if (e.pointerType !== "mouse") return;
+  const handleMenuMouseLeave = () => {
     clearCloseTimer();
     closeTimerRef.current = window.setTimeout(() => {
       if (menuRef.current?.open) {
@@ -130,8 +117,8 @@ export function Header() {
             <details
               ref={menuRef}
               className="public-resources"
-              onPointerEnter={handleMenuPointerEnter}
-              onPointerLeave={handleMenuPointerLeave}
+              onMouseEnter={handleMenuMouseEnter}
+              onMouseLeave={handleMenuMouseLeave}
             >
               <summary>
                 {zh ? "更多" : "More"}
