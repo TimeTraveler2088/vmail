@@ -12,6 +12,15 @@ import { LoginDialog, useAccount } from "../components/Account";
 import { Icon } from "./Icon";
 import "./dashboard.css";
 
+const aiGradientStyle = {
+  fontStyle: "normal" as const,
+  backgroundImage: "linear-gradient(135deg, #A3F07A 0%, #34D399 100%)",
+  WebkitBackgroundClip: "text",
+  backgroundClip: "text",
+  color: "transparent",
+  WebkitTextFillColor: "transparent",
+};
+
 export function DashboardLayout() {
   const { data: account, isLoading, error } = useAccount(),
     { i18n } = useTranslation(),
@@ -111,7 +120,9 @@ export function DashboardLayout() {
           <span className="brand-mark">
             <Icon name="mail" />
           </span>
-          AIArk
+          <span>
+            <em style={aiGradientStyle}>AI</em>Ark
+          </span>
         </Link>
         <h1>{zh ? "登录控制台" : "Sign in to your dashboard"}</h1>
         <p>
@@ -144,7 +155,9 @@ export function DashboardLayout() {
           <span className="brand-mark">
             <Icon name="mail" />
           </span>
-          <span>AIArk</span>
+          <span>
+            <em style={aiGradientStyle}>AI</em>Ark
+          </span>
         </Link>
         <button
           className="mobile-close dash-icon-button"
