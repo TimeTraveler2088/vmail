@@ -9,6 +9,15 @@ import { Terms } from "../pages/Terms";
 import { Icon } from "../dashboard/Icon";
 import "./header.css";
 
+const aiGradientStyle = {
+  fontStyle: "normal" as const,
+  backgroundImage: "linear-gradient(135deg, #A3F07A 0%, #34D399 100%)",
+  WebkitBackgroundClip: "text",
+  backgroundClip: "text",
+  color: "transparent",
+  WebkitTextFillColor: "transparent",
+};
+
 // 支持的语言列表
 const languages = [
   { code: "zh", name: "简体中文", flag: "🇨🇳" },
@@ -40,7 +49,7 @@ export function Header() {
               <Icon name="mail" size={20} />
             </span>
             <strong style={{ fontWeight: "inherit" }}>
-              <em style={{ fontStyle: "normal", color: "#34d399" }}>AI</em>Ark
+              <em style={aiGradientStyle}>AI</em>Ark
             </strong>
           </Link>
           <nav
