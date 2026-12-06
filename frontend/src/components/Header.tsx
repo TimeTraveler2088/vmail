@@ -39,7 +39,9 @@ export function Header() {
             <span>
               <Icon name="mail" size={20} />
             </span>
-            AIArk
+            <strong style={{ fontWeight: "inherit" }}>
+              <em style={{ fontStyle: "normal", color: "#34d399" }}>AI</em>Ark
+            </strong>
           </Link>
           <nav
             className="public-nav"
