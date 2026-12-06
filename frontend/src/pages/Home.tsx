@@ -418,15 +418,15 @@ export function Home() {
         <InfoModal
           showModal={showPromoModal}
           setShowModal={setShowPromoModal}
-          title="🎉 Vmail & Nbility 联动福利">
+          title="🎉 AIArk & AI商城">
           <div className="space-y-4 text-gray-200">
             {/* 主标题 */}
             <div className="text-center">
               <p className="text-base font-semibold text-cyan-400 mb-1">
-                注册即送 Claude Code、Codex 免费额度
+                AI商城 Muse ChatGPT Gemini Claude Code Codex 账号、api、充值
               </p>
               <p className="text-xs text-gray-400">
-                一站式 AI 编程助手中转平台
+                一站式 AI 商城
               </p>
             </div>
 
@@ -500,10 +500,10 @@ export function Home() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="block w-full text-center rounded-lg bg-gradient-to-r from-cyan-500 to-blue-600 px-5 py-3 font-bold text-white shadow-lg shadow-cyan-500/50 hover:shadow-cyan-500/70 hover:scale-[1.02] transition-all duration-200">
-                🚀 立即注册领取免费额度
+                🚀 立即点击购买
               </a>
               <p className="text-[10px] text-center text-gray-500 mt-2">
-                通过 Vmail 专属邀请链接注册，享受额外优惠
+                 aiark.cc & AI商城
               </p>
             </div>
           </div>
@@ -520,7 +520,7 @@ export function Home() {
               type="button"
               onClick={() => setShowPromoModal(true)}
               className="mb-6 text-left text-sm text-cyan-400 hover:text-cyan-300 transition-colors underline underline-offset-4 decoration-cyan-500/60">
-              Vmail & Nbility 联动注册送 Claude Code、Codex 免费额度
+              AI商城 Muse ChatGPT Gemini Claude Code Codex 账号、api、充值
             </button>
           )}
           <div className="flex flex-col gap-4 text-sm text-gray-200">
