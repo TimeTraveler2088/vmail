@@ -144,9 +144,7 @@ export function DashboardLayout() {
           <span className="brand-mark">
             <Icon name="mail" />
           </span>
-          <span>
-            AIArk<span className="brand-caption">WORKSPACE</span>
-          </span>
+          <span>AIArk</span>
         </Link>
         <button
           className="mobile-close dash-icon-button"
