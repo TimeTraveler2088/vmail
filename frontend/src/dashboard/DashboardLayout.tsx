@@ -11,6 +11,7 @@ import { useTranslation } from "react-i18next";
 import { LoginDialog, useAccount } from "../components/Account";
 import { Icon } from "./Icon";
 import "./dashboard.css";
+
 export function DashboardLayout() {
   const { data: account, isLoading, error } = useAccount(),
     { i18n } = useTranslation(),
@@ -110,7 +111,7 @@ export function DashboardLayout() {
           <span className="brand-mark">
             <Icon name="mail" />
           </span>
-          Vmail
+          AIArk
         </Link>
         <h1>{zh ? "登录控制台" : "Sign in to your dashboard"}</h1>
         <p>
@@ -144,7 +145,7 @@ export function DashboardLayout() {
             <Icon name="mail" />
           </span>
           <span>
-            Vmail<span className="brand-caption">WORKSPACE</span>
+            AIArk<span className="brand-caption">WORKSPACE</span>
           </span>
         </Link>
         <button
@@ -254,15 +255,13 @@ export function DashboardLayout() {
           <Outlet />
         </main>
         <footer className="dash-footer">
-          <span>
-            Vmail · {zh ? "开源临时邮件服务" : "Open-source temporary email"}
-          </span>
+          <span>AIArk · {zh ? "临时邮件服务" : "Temp Mail"}</span>
           <a
-            href="https://github.com/oiov/vmail"
+            href="https://aiark.cc"
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
           >
-            GitHub ↗
+            aiark.cc ↗
           </a>
         </footer>
       </div>
