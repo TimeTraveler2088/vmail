@@ -406,6 +406,10 @@ export function Home() {
     setShowEmailModal(true);
   };
 
+  const promoText = zh
+    ? "AI商城：Muse ChatGPT Gemini Claude Code Codex 账号、api、充值"
+    : "AI Store: Muse, ChatGPT, Gemini, Claude Code & Codex Accounts, API & Top-Up";
+
   return (
     <div className="home-workspace">
       <PasswordModal onLogin={handleLogin} isLoggingIn={isLoggingIn} />
@@ -426,34 +430,49 @@ export function Home() {
         <InfoModal
           showModal={showPromoModal}
           setShowModal={setShowPromoModal}
-          title="AI商城：Muse ChatGPT Gemini Claude Code Codex 账号、api、充值"
+          title={zh ? "AIArk AI 商城" : "AIArk AI Store"}
         >
           <div className="space-y-4 text-gray-200">
             <div className="text-center">
               <p className="text-base font-semibold text-cyan-400 mb-1">
-                AI商城：Muse ChatGPT Gemini Claude Code Codex 账号、api、充值
+                {promoText}
               </p>
               <p className="text-xs text-gray-400">
-                一站式 AI 账号、API 密钥与订阅充值服务
+                {zh
+                  ? "一站式 AI 账号、API 密钥与订阅充值服务"
+                  : "One-stop service for AI accounts, API keys, and subscription top-ups"}
               </p>
             </div>
 
             <div className="bg-slate-700/50 rounded-lg p-3 space-y-2">
               <h3 className="text-xs font-semibold text-white flex items-center gap-1.5">
-                <span className="text-cyan-400">✨</span> 主营服务
+                <span className="text-cyan-400">✨</span>{" "}
+                {zh ? "主营服务" : "Featured Services"}
               </h3>
               <ul className="space-y-1.5 text-xs">
                 <li className="flex items-start gap-1.5">
                   <span className="text-green-400 mt-0.5">✓</span>
-                  <span>支持 Muse、ChatGPT、Gemini、Claude Code、Codex</span>
+                  <span>
+                    {zh
+                      ? "支持 Muse、ChatGPT、Gemini、Claude Code、Codex"
+                      : "Supports Muse, ChatGPT, Gemini, Claude Code, and Codex"}
+                  </span>
                 </li>
                 <li className="flex items-start gap-1.5">
                   <span className="text-green-400 mt-0.5">✓</span>
-                  <span>提供成品账号、API 额度及订阅代充</span>
+                  <span>
+                    {zh
+                      ? "提供成品账号、API 额度及订阅代充"
+                      : "Ready-to-use accounts, API credits, and subscription top-ups"}
+                  </span>
                 </li>
                 <li className="flex items-start gap-1.5">
                   <span className="text-green-400 mt-0.5">✓</span>
-                  <span>稳定交付，即买即用</span>
+                  <span>
+                    {zh
+                      ? "稳定交付，即买即用"
+                      : "Reliable delivery, ready to use immediately"}
+                  </span>
                 </li>
               </ul>
             </div>
@@ -466,7 +485,7 @@ export function Home() {
                 rel="noopener noreferrer"
                 className="block w-full text-center rounded-lg bg-gradient-to-r from-cyan-500 to-blue-600 px-5 py-3 font-bold text-white shadow-lg shadow-cyan-500/50 hover:shadow-cyan-500/70 hover:scale-[1.02] transition-all duration-200"
               >
-                前往 AI 商城查看
+                {zh ? "前往 AI 商城查看" : "Visit AI Store"}
               </a>
             </div>
           </div>
@@ -484,7 +503,7 @@ export function Home() {
               onClick={() => setShowPromoModal(true)}
               className="mb-6 text-left text-sm text-cyan-400 hover:text-cyan-300 transition-colors underline underline-offset-4 decoration-cyan-500/60"
             >
-              AI商城：Muse ChatGPT Gemini Claude Code Codex 账号、api、充值
+              {promoText}
             </button>
           )}
           <div className="flex flex-col gap-4 text-sm text-gray-200">
