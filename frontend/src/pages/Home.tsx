@@ -407,7 +407,7 @@ export function Home() {
   };
 
   const promoText = zh
-    ? "AI商城：Muse、ChatGPT、Gemini、Claude Code、Codex、账号、api、充值"
+    ? "AI商店：Muse、ChatGPT、Gemini、Claude Code、Codex、账号、api、充值"
     : "AI Store: Muse, ChatGPT, Gemini, Claude Code & Codex Accounts, API & Top-Up";
 
   return (
@@ -430,7 +430,7 @@ export function Home() {
         <InfoModal
           showModal={showPromoModal}
           setShowModal={setShowPromoModal}
-          title={zh ? "AIArk AI 商城" : "AIArk AI Store"}
+          title={zh ? "AIArk · AI商店" : "AIArk · AI Store"}
         >
           <div className="space-y-4 text-gray-200">
             <div className="text-center">
@@ -478,14 +478,14 @@ export function Home() {
             </div>
 
             <div className="pt-1">
-              {/* 如需跳转独立的 AI 商城网址，直接替换下面的 href */}
+              {/* 如需跳转独立的 AIArk · AI商店网址，直接替换下面的 href */}
               <a
                 href="https://aiark.cc"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="block w-full text-center rounded-lg bg-gradient-to-r from-cyan-500 to-blue-600 px-5 py-3 font-bold text-white shadow-lg shadow-cyan-500/50 hover:shadow-cyan-500/70 hover:scale-[1.02] transition-all duration-200"
               >
-                {zh ? "前往 AI 商城查看" : "Visit AI Store"}
+                {zh ? "前往 AIArk · AI商店查看" : "Visit AI Store"}
               </a>
             </div>
           </div>
