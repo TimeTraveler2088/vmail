@@ -407,8 +407,8 @@ export function Home() {
   };
 
   const promoText = zh
-    ? "AI商店：Muse、ChatGPT、Gemini、Claude Code、Codex、账号、api、充值"
-    : "AI Store: Muse, ChatGPT, Gemini, Claude Code & Codex Accounts, API & Top-Up";
+    ? "AI商店：Muse、ChatGPT、Gemini、Codex、Claude Code、账号、api、充值"
+    : "AI Store: Muse, ChatGPT, Gemini, Codex, Claude Code, Accounts, API & Top-Up";
 
   return (
     <div className="home-workspace">
