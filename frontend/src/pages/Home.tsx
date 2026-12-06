@@ -3,7 +3,6 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Turnstile } from "@marsidev/react-turnstile";
 import { useTranslation } from "react-i18next";
 import Cookies from "js-cookie";
-import { Link } from "react-router-dom";
 // feat: 导入全局 toast
 import { toast } from "react-hot-toast";
 
@@ -21,8 +20,6 @@ import {
   verifyTurnstile,
 } from "../services/api.ts";
 import { useConfig } from "../hooks/useConfig.ts";
-// feat: 导入加密函数
-
 
 // feat: 导入密码模态框和相关 hook
 import { usePasswordModal } from "../components/password.tsx";
@@ -31,9 +28,7 @@ import Close from "../components/icons/Close.tsx"; // 导入关闭图标
 
 // 图标导入
 import ShieldCheck from "../components/icons/ShieldCheck.tsx";
-import CodeBracketIcon from "../components/icons/CodeBracket.tsx";
 import ServerIcon from "../components/icons/ServerIcon.tsx";
-import ApiIcon from "../components/icons/ApiIcon.tsx";
 import GlobeAltIcon from "../components/icons/GlobeAltIcon.tsx";
 
 // refactor: 将导入从 'database' 包更改为本地的类型定义文件
@@ -47,7 +42,8 @@ import { useSenderModal } from "../components/sender.tsx";
 
 export function Home() {
   const config = useConfig();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const zh = i18n.language.startsWith("zh");
   const queryClient = useQueryClient();
 
   // 状态管理
@@ -58,9 +54,20 @@ export function Home() {
     () => Cookies.get("mailboxToken") || "",
   );
   useEffect(() => {
-    if (address && !mailboxToken && config.upgradeNotice === 'signed-mailbox-tokens-v2') {
-      Cookies.remove('userMailbox'); Cookies.remove('emailExpiry'); setAddress(undefined);
-      toast(t('Mailbox security has been upgraded. Please create a new mailbox; legacy passwords no longer work.'), { duration: 10000 });
+    if (
+      address &&
+      !mailboxToken &&
+      config.upgradeNotice === "signed-mailbox-tokens-v2"
+    ) {
+      Cookies.remove("userMailbox");
+      Cookies.remove("emailExpiry");
+      setAddress(undefined);
+      toast(
+        t(
+          "Mailbox security has been upgraded. Please create a new mailbox; legacy passwords no longer work.",
+        ),
+        { duration: 10000 },
+      );
     }
   }, [address, mailboxToken, config.upgradeNotice, t]);
   // feat: 新增状态，用于存储邮箱过期时间戳
@@ -81,7 +88,7 @@ export function Home() {
     // 如果未启用推广，不弹出
     if (!config.showAff) return false;
     // 检查是否已经显示过弹框（使用 localStorage）
-    const hasShown = localStorage.getItem("nbility_promo_shown");
+    const hasShown = localStorage.getItem("aiark_promo_shown");
     return !hasShown; // 如果没显示过，则自动弹出
   });
 
@@ -169,7 +176,8 @@ export function Home() {
               <button
                 onClick={() => toast.dismiss(toastInstance.id)}
                 className="p-1 rounded-full text-gray-400 hover:bg-slate-700 hover:text-white focus:outline-none focus:ring-2 focus:ring-cyan-500"
-                aria-label="Close">
+                aria-label="Close"
+              >
                 <Close className="h-5 w-5" />
               </button>
             </div>
@@ -213,7 +221,7 @@ export function Home() {
   // feat: 当弹框关闭时，记录到 localStorage
   useEffect(() => {
     if (!showPromoModal) {
-      localStorage.setItem("nbility_promo_shown", "true");
+      localStorage.setItem("aiark_promo_shown", "true");
     }
   }, [showPromoModal]);
 
@@ -241,8 +249,6 @@ export function Home() {
     }
 
     prevEmailsLength.current = emails.length;
-    // }, [emails, address, hasReceivedEmail]); // 依赖项包含 emails, address 和 hasReceivedEmail 以响应所有相关变化
-    // feat: 添加 expiryTimestamp 到依赖项
   }, [emails, address, hasReceivedEmail, expiryTimestamp]);
 
   // 创建新邮箱地址的处理函数
@@ -382,11 +388,12 @@ export function Home() {
     }
   };
 
-  // feat: 获取密码（基于当前邮箱地址和 COOKIES_SECRET 加密）
-  const getPassword = () => mailboxToken;
   const handleSelectEmail = async (email: Email) => {
-    try { setSelectedEmail(await getEmailById(email.id)); }
-    catch { toast.error(t("Failed to get emails")); }
+    try {
+      setSelectedEmail(await getEmailById(email.id));
+    } catch {
+      toast.error(t("Failed to get emails"));
+    }
   };
 
   // 新增：关闭邮件详情
@@ -407,7 +414,8 @@ export function Home() {
         <InfoModal
           showModal={showEmailModal}
           setShowModal={setShowEmailModal}
-          title={t("Email Detail")}>
+          title={t("Email Detail")}
+        >
           <MailDetail
             email={selectedEmail}
             onClose={() => setShowEmailModal(false)}
@@ -418,93 +426,48 @@ export function Home() {
         <InfoModal
           showModal={showPromoModal}
           setShowModal={setShowPromoModal}
-          title="🎉 AIArk & AI商城">
+          title="AI商城：Muse ChatGPT Gemini Claude Code Codex 账号、api、充值"
+        >
           <div className="space-y-4 text-gray-200">
-            {/* 主标题 */}
             <div className="text-center">
               <p className="text-base font-semibold text-cyan-400 mb-1">
-                AI商城 Muse ChatGPT Gemini Claude Code Codex 账号、api、充值
+                AI商城：Muse ChatGPT Gemini Claude Code Codex 账号、api、充值
               </p>
               <p className="text-xs text-gray-400">
-                一站式 AI 商城
+                一站式 AI 账号、API 密钥与订阅充值服务
               </p>
             </div>
 
-            {/* 核心功能 - 简化版 */}
             <div className="bg-slate-700/50 rounded-lg p-3 space-y-2">
               <h3 className="text-xs font-semibold text-white flex items-center gap-1.5">
-                <span className="text-cyan-400">✨</span> 核心优势
+                <span className="text-cyan-400">✨</span> 主营服务
               </h3>
               <ul className="space-y-1.5 text-xs">
                 <li className="flex items-start gap-1.5">
                   <span className="text-green-400 mt-0.5">✓</span>
-                  <span>注册即用，快速接入 AI Coding 工作流</span>
+                  <span>支持 Muse、ChatGPT、Gemini、Claude Code、Codex</span>
                 </li>
                 <li className="flex items-start gap-1.5">
                   <span className="text-green-400 mt-0.5">✓</span>
-                  <span>两种付费模式，按次、按量计费灵活选择</span>
+                  <span>提供成品账号、API 额度及订阅代充</span>
                 </li>
                 <li className="flex items-start gap-1.5">
                   <span className="text-green-400 mt-0.5">✓</span>
-                  <span>支持 Claude、Codex 等多模型灵活切换</span>
-                </li>
-                <li className="flex items-start gap-1.5">
-                  <span className="text-green-400 mt-0.5">✓</span>
-                  <span>兼容 Claude Code、Cursor、RooCode 等 8+ 工具</span>
+                  <span>稳定交付，即买即用</span>
                 </li>
               </ul>
             </div>
 
-            {/* Terminal 样式代码展示 - 紧凑版 */}
-            <div className="bg-gray-900 rounded-lg overflow-hidden border border-gray-700 shadow-lg">
-              {/* Terminal 标题栏 */}
-              <div className="bg-gray-800 px-3 py-1.5 flex items-center gap-2 border-b border-gray-700">
-                <div className="flex gap-1">
-                  <div className="w-2.5 h-2.5 rounded-full bg-red-500"></div>
-                  <div className="w-2.5 h-2.5 rounded-full bg-yellow-500"></div>
-                  <div className="w-2.5 h-2.5 rounded-full bg-green-500"></div>
-                </div>
-                <span className="text-[10px] text-gray-400 ml-1">
-                  TERMINAL — zsh
-                </span>
-              </div>
-              {/* Terminal 内容 */}
-              <div className="p-3 font-mono text-xs space-y-1">
-                <div className="text-gray-500"># 配置 Claude</div>
-                <div>
-                  <span className="text-purple-400">export</span>{" "}
-                  <span className="text-cyan-400">ANTHROPIC_BASE_URL</span>
-                  <span className="text-white">=</span>
-                  <span className="text-green-400">
-                    "https://api.nbility.ai"
-                  </span>
-                </div>
-                <div>
-                  <span className="text-purple-400">export</span>{" "}
-                  <span className="text-cyan-400">ANTHROPIC_API_KEY</span>
-                  <span className="text-white">=</span>
-                  <span className="text-green-400">"sk-..."</span>
-                </div>
-                <div className="text-gray-500 pt-1"># 开始编码</div>
-                <div>
-                  <span className="text-green-400">$</span>{" "}
-                  <span className="text-white">claude</span>
-                </div>
-              </div>
-            </div>
-
-            {/* CTA 按钮 - 更紧凑 */}
             <div className="pt-1">
+              {/* 如需跳转独立的 AI 商城网址，直接替换下面的 href */}
               <a
-                href="https://nbility.ai/auth/register?aff=Dptp"
+                href="https://aiark.cc"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="block w-full text-center rounded-lg bg-gradient-to-r from-cyan-500 to-blue-600 px-5 py-3 font-bold text-white shadow-lg shadow-cyan-500/50 hover:shadow-cyan-500/70 hover:scale-[1.02] transition-all duration-200">
-                🚀 立即点击购买
+                className="block w-full text-center rounded-lg bg-gradient-to-r from-cyan-500 to-blue-600 px-5 py-3 font-bold text-white shadow-lg shadow-cyan-500/50 hover:shadow-cyan-500/70 hover:scale-[1.02] transition-all duration-200"
+              >
+                前往 AI 商城查看
               </a>
-              <p className="text-[10px] text-center text-gray-500 mt-2">
-                 aiark.cc & AI商城
-              </p>
             </div>
           </div>
         </InfoModal>
@@ -513,38 +476,46 @@ export function Home() {
         {/* 左侧信息面板 */}
         <div className="w-full mb-4 md:max-w-[350px] shrink-0 group group-hover:before:duration-500 group-hover:after:duration-500 after:duration-500 hover:border-cyan-600 hover:before:[box-shadow:_20px_20px_20px_30px_#438461] duration-500 before:duration-500 hover:duration-500 hover:after:-right-8 hover:before:right-12 hover:before:-bottom-8 hover:before:blur origin-left hover:decoration-2 relative bg-neutral-800 border text-left p-4 rounded-lg overflow-hidden border-cyan-50/20 before:absolute before:w-12 before:h-12 before:content[''] before:right-1 before:top-1 before:z-10 before:bg-emerald-700 before:rounded-full before:blur-lg  after:absolute after:z-10 after:w-20 after:h-20 after:content['']  after:bg-lime-200 after:right-8 after:top-3 after:rounded-full after:blur-lg">
           <h1 className="text-gray-50 text-xl font-bold mb-3 group-hover:text-cyan-500 duration-500">
-            {t("Virtual Temporary Email")}
+            {zh ? "AIArk 临时邮箱" : "AIArk Temp Mail"}
           </h1>
           {config.showAff && (
             <button
               type="button"
               onClick={() => setShowPromoModal(true)}
-              className="mb-6 text-left text-sm text-cyan-400 hover:text-cyan-300 transition-colors underline underline-offset-4 decoration-cyan-500/60">
-              AI商城 Muse ChatGPT Gemini Claude Code Codex 账号、api、充值
+              className="mb-6 text-left text-sm text-cyan-400 hover:text-cyan-300 transition-colors underline underline-offset-4 decoration-cyan-500/60"
+            >
+              AI商城：Muse ChatGPT Gemini Claude Code Codex 账号、api、充值
             </button>
           )}
           <div className="flex flex-col gap-4 text-sm text-gray-200">
             <a
-              href="https://github.com/oiov/vmail"
+              href="https://aiark.cc"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center after:content-['↗'] gap-1.5 hover:text-cyan-400 transition-colors cursor-pointer">
-              <CodeBracketIcon className="size-5 text-blue-400" />{" "}
-              {t("Open Source")}
+              className="flex items-center after:content-['↗'] gap-1.5 hover:text-cyan-400 transition-colors cursor-pointer"
+            >
+              <GlobeAltIcon className="size-5 text-blue-400 shrink-0" />
+              {zh
+                ? "AIArk 官网：https://aiark.cc"
+                : "AIArk Website: https://aiark.cc"}
             </a>
             <div className="flex items-center gap-1.5">
-              <ServerIcon className="size-5 text-blue-400" />
-              {t("Stable - 1M+ emails processed")}
+              <ShieldCheck className="size-5 text-blue-400 shrink-0" />
+              {zh
+                ? "免注册使用，保护隐私"
+                : "No registration required, privacy protected"}
             </div>
-            <Link
-              to="/api-docs"
-              className="flex items-center after:content-['↗'] gap-1.5 hover:text-cyan-400 transition-colors cursor-pointer">
-              <ApiIcon className="size-5 text-blue-400" />
-              {t("Open RESTful API")}
-            </Link>
             <div className="flex items-center gap-1.5">
-              <GlobeAltIcon className="size-5 text-blue-400" />
-              {t("Multi-domain configurable")}
+              <ServerIcon className="size-5 text-blue-400 shrink-0" />
+              {zh
+                ? "邮件24小时自动销毁"
+                : "Emails are automatically destroyed after 24 hours"}
+            </div>
+            <div className="flex items-center gap-1.5">
+              <GlobeAltIcon className="size-5 text-blue-400 shrink-0" />
+              {zh
+                ? "多个邮箱后缀，自由切换"
+                : "Multiple email domains, free to switch"}
             </div>
           </div>
         </div>
@@ -568,7 +539,8 @@ export function Home() {
             )}
             <button
               onClick={handleStopAddress}
-              className="py-2.5 rounded-md w-full bg-cyan-600 hover:opacity-90 disabled:cursor-not-allowed disabled:bg-zinc-500">
+              className="py-2.5 rounded-md w-full bg-cyan-600 hover:opacity-90 disabled:cursor-not-allowed disabled:bg-zinc-500"
+            >
               {t("Stop")}
             </button>
           </div>
@@ -580,7 +552,8 @@ export function Home() {
               <select
                 value={selectedDomain}
                 onChange={(e) => setSelectedDomain(e.target.value)}
-                className="w-full p-2.5 rounded-md bg-white/10 text-white border border-cyan-50/20">
+                className="w-full p-2.5 rounded-md bg-white/10 text-white border border-cyan-50/20"
+              >
                 {config.emailDomain.map((domain) => (
                   <option key={domain} value={domain} className="text-black">
                     @{domain}
@@ -604,12 +577,14 @@ export function Home() {
             <button
               onClick={handleCreateAddress}
               disabled={config.turnstileEnabled && !turnstileToken}
-              className="py-2.5 rounded-md w-full bg-cyan-600 hover:opacity-90 disabled:cursor-not-allowed disabled:bg-zinc-500">
+              className="py-2.5 rounded-md w-full bg-cyan-600 hover:opacity-90 disabled:cursor-not-allowed disabled:bg-zinc-500"
+            >
               {t("Create temporary email")}
             </button>
             <p
               className="mt-4 text-sm text-cyan-500 cursor-pointer"
-              onClick={() => setShowPasswordModal(true)}>
+              onClick={() => setShowPasswordModal(true)}
+            >
               <PasswordIcon className="inline-block w-4 h-4 mr-2" />
               {t("Have a password? Login.")}
             </p>
@@ -634,9 +609,8 @@ export function Home() {
           // feat: 传递新状态和回调函数
           showViewPasswordButton={hasReceivedEmail}
           onShowPassword={() => {
-            const password = getPassword();
-            if (password) {
-              showPasswordToast(password);
+            if (mailboxToken) {
+              showPasswordToast(mailboxToken);
             }
           }}
           // feat: 传递当前选中的邮件和关闭详情页的回调
@@ -647,7 +621,9 @@ export function Home() {
           onOpenSender={() => setShowSenderModal(true)} // 打开发件弹窗
         />
       </div>
-      <div className="home-statistics"><SiteStats /></div>
+      <div className="home-statistics">
+        <SiteStats />
+      </div>
     </div>
   );
 }
