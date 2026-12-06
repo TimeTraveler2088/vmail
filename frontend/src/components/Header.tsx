@@ -39,7 +39,7 @@ export function Header() {
             <span>
               <Icon name="mail" size={20} />
             </span>
-            AI ARK
+            AIArk
           </Link>
           <nav
             className="public-nav"
