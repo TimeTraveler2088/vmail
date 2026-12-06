@@ -17,8 +17,8 @@ export function About() {
 
       <p>
         {zh
-          ? "本服务支持多个邮箱后缀自由切换，邮件默认在 24 小时后自动销毁；全站使用 Cloudflare 全球网络，提供稳定极速的收信体验，同时面向开发者开放 RESTful API。"
-          : "It supports switching across multiple email domains with automatic 24-hour expiration, runs on the Cloudflare global network for fast delivery, and provides a RESTful API for developers."}
+          ? "本服务支持多个邮箱后缀自由切换，邮件默认在 24 小时后自动销毁，提供稳定极速的收信体验，同时面向开发者开放 RESTful API。"
+          : "It supports switching across multiple email domains with automatic 24-hour expiration, delivers fast and reliable email reception, and provides a RESTful API for developers."}
       </p>
 
       <p>
