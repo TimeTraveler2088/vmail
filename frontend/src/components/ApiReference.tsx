@@ -320,8 +320,8 @@ export function ApiReference({ zh, domain }: { zh: boolean; domain: string }) {
             <>
               <p className="text-sm leading-7 text-zinc-400">
                 {t(
-                  "pagination.nextCursor 为 null 表示没有下一页。非空时用下面的方式请求下一页。游标是不透明字符串，不应自行生成或修改。轮询新邮件时从不带 cursor 的第一页开始。v3 不再提供 page、total、totalPages 或实时 messageCount。",
-                  "A null pagination.nextCursor means there is no next page. Otherwise, request the next page as shown below. Cursors are opaque; do not generate or modify them. Poll for new messages from the first page without a cursor. v3 does not return page, total, totalPages or a live messageCount.",
+                  "pagination.nextCursor 为 null 表示没有下一页。非空时用下面的方式请求下一页。游标是不透明字符串，不应自行生成或修改。轮询新邮件时从不带 cursor 的第一页开始。本接口不提供 page、total、totalPages 或实时 messageCount。",
+                  "A null pagination.nextCursor means there is no next page. Otherwise, request the next page as shown below. Cursors are opaque; do not generate or modify them. Poll for new messages from the first page without a cursor. The API does not return page, total, totalPages or a live messageCount.",
                 )}
               </p>
               <Code
@@ -472,7 +472,7 @@ export function ApiReference({ zh, domain }: { zh: boolean; domain: string }) {
         />
         <p className="text-sm leading-7 text-zinc-400">
           {t(
-            "X-RateLimit-Remaining 表示本次请求涉及的账号额度中最小的剩余值。失败请求可能消耗额度；删除或重建 Key 不重置额度。建议从每 60 秒轮询开始，空闲时延长间隔。创建请求未收到响应时不要无限重试：API 不提供幂等键，随机地址重试可能创建多个邮箱。",
+            "X-RateLimit-Remaining 表示本次请求涉及的账号额度中最小的剩余值。失败请求可能消耗额度；删除或重建 Key 不重置额度。建议从每 13-30 秒轮询开始，空闲时延长间隔。创建请求未收到响应时不要无限重试：API 不提供幂等键，随机地址重试可能创建多个邮箱。",
             "X-RateLimit-Remaining reports the smallest remaining account quota applicable to the request. Failed requests may consume quota; rotating keys does not reset it. Start polling every 60 seconds and increase the interval when idle. Do not retry mailbox creation indefinitely after a lost response: the API has no idempotency keys and random-address retries can create multiple mailboxes.",
           )}
         </p>
