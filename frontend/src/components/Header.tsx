@@ -6,19 +6,19 @@ import { InfoModal } from "./InfoModal";
 import { About } from "../pages/About";
 import { Privacy } from "../pages/Privacy";
 import { Terms } from "../pages/Terms";
-import { Icon } from "../dashboard/Icon";
+import { AIArkMailLogo } from "./icons/AIArkMailLogo";
 import "./header.css";
 
-const aiGradientStyle = {
+const aiBlueGradientStyle = {
   fontStyle: "normal" as const,
-  backgroundImage: "linear-gradient(135deg, #A3F07A 0%, #34D399 100%)",
+  backgroundImage:
+    "linear-gradient(135deg, #1694F6 0%, #0070DC 55%, #0052B4 100%)",
   WebkitBackgroundClip: "text",
   backgroundClip: "text",
   color: "transparent",
   WebkitTextFillColor: "transparent",
 };
 
-// 支持的语言列表
 const languages = [
   { code: "zh", name: "简体中文", flag: "🇨🇳" },
   { code: "en", name: "English", flag: "🇺🇸" },
@@ -99,11 +99,11 @@ export function Header() {
       <header className="public-header">
         <div className="public-header-inner" style={{ maxWidth: "none" }}>
           <Link to="/" className="public-brand">
-            <span>
-              <Icon name="mail" size={20} />
+            <span className="public-brand-icon">
+              <AIArkMailLogo idPrefix="headerArk" size={44} />
             </span>
-            <strong style={{ fontWeight: "inherit" }}>
-              <em style={aiGradientStyle}>AI</em>Ark
+            <strong style={{ fontWeight: "inherit", color: "#132B4C" }}>
+              <em style={aiBlueGradientStyle}>AI</em>Ark
             </strong>
           </Link>
           <nav
@@ -129,7 +129,7 @@ export function Header() {
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
-                  strokeWidth="1.8"
+                  strokeWidth="2"
                   strokeLinecap="round"
                   strokeLinejoin="round"
                   aria-hidden="true"

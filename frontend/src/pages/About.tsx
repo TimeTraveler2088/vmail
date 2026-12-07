@@ -5,9 +5,9 @@ export function About() {
   const zh = i18n.language.startsWith("zh");
 
   return (
-    <div className="space-y-4 text-sm leading-relaxed text-zinc-300">
+    <div className="space-y-4 text-sm leading-relaxed text-[#526780]">
       <p>
-        <strong className="text-white">
+        <strong className="text-[#0c1d36]">
           {zh ? "AIArk 临时邮箱" : "AIArk Temp Mail"}
         </strong>{" "}
         {zh
@@ -28,7 +28,7 @@ export function About() {
       </p>
 
       <div className="pt-2">
-        <h3 className="mb-2 text-lg font-bold text-white">
+        <h3 className="mb-2 text-lg font-bold text-[#0c1d36]">
           {zh ? "官网与版权" : "Website & Copyright"}
         </h3>
         <p>
@@ -37,7 +37,7 @@ export function About() {
             href="https://aiark.cc"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-emerald-400 underline underline-offset-4 hover:text-emerald-300"
+            className="text-[#0070dc] font-semibold underline underline-offset-4 hover:text-[#0052b4]"
           >
             https://aiark.cc
           </a>
@@ -49,7 +49,7 @@ export function About() {
         </p>
       </div>
 
-      <p className="border-t border-zinc-700/80 pt-3 text-xs text-zinc-400">
+      <p className="border-t border-[#132b4c]/10 pt-3 text-xs text-[#7288a2]">
         {zh ? "最后更新：2027-01-01" : "Last updated: 2027-01-01"}
       </p>
     </div>

@@ -110,7 +110,7 @@ function App() {
   // 在配置加载完成前，显示加载中状态
   if (!config) {
     return (
-      <div className="bg-[#1f2023] text-white w-screen h-screen flex items-center justify-center">
+      <div className="bg-white text-[#132b4c] w-screen h-screen flex items-center justify-center font-medium">
         Loading...
       </div>
     );
@@ -118,17 +118,17 @@ function App() {
 
   if (config.setupRequired) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-zinc-900 p-6 text-white">
-        <div className="max-w-lg rounded-xl border border-amber-700/50 p-8">
+      <div className="flex min-h-screen items-center justify-center bg-[#f6faff] p-6 text-[#132b4c]">
+        <div className="max-w-lg rounded-2xl border border-[#132b4c]/15 bg-white p-8 shadow-lg">
           <h1 className="mb-4 text-xl font-semibold">
             Vmail setup required / 需要完成升级配置
           </h1>
-          <p className="mb-3 text-sm leading-7 text-zinc-300">
+          <p className="mb-3 text-sm leading-7 text-[#526780]">
             The site operator needs to configure MAILBOX_TOKEN_SECRET.
             站点管理员需要配置邮箱签名密钥才能启用邮箱服务。
           </p>
           <a
-            className="text-sm text-cyan-300 underline"
+            className="text-sm text-[#0070dc] font-semibold underline"
             href="https://github.com/oiov/vmail/blob/main/docs/UPGRADE.md"
           >
             Upgrade instructions / 升级指南
@@ -154,7 +154,7 @@ function App() {
         <BrowserRouter>
           <Suspense
             fallback={
-              <div className="min-h-screen bg-[#1d2120] p-10 text-zinc-300">
+              <div className="min-h-screen bg-white p-10 text-[#526780]">
                 Loading…
               </div>
             }

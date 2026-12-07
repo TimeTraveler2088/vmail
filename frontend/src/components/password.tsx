@@ -41,7 +41,7 @@ export default function PasswordModal({
 
   return (
     <Modal showModal={showPasswordModal} setShowModal={setShowPasswordModal}>
-      <div className="w-full overflow-hidden bg-white/95 backdrop-blur-xl shadow-xl p-4 md:max-w-3xl md:rounded-2xl md:border md:border-gray-200">
+      <div className="w-full overflow-hidden bg-white text-[#132b4c] shadow-2xl p-5 md:max-w-3xl md:rounded-2xl md:border md:border-[#132b4c]/15">
         {/* 修复：添加 onPointerDown 事件来阻止拖动事件与点击事件的冲突 */}
         <Close
           className="absolute top-4 right-4 h-6 w-6 text-gray-500 hover:text-gray-700 cursor-pointer"
@@ -82,7 +82,7 @@ export default function PasswordModal({
           <button
             type="submit"
             disabled={isLoggingIn}
-            className="py-2.5 text-white rounded-md w-full bg-cyan-600 hover:opacity-90 disabled:cursor-not-allowed disabled:bg-zinc-500">
+            className="aiark-primary-btn py-2.5 text-white rounded-xl w-full font-bold">
             {isLoggingIn
               ? t("Submitting...")
               : t("Login")}

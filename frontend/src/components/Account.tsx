@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { useConfig } from "../hooks/useConfig";
+import { AIArkMailLogo } from "./icons/AIArkMailLogo";
 
 export interface Account {
   id: string;
@@ -97,25 +98,25 @@ export function LoginDialog({
       onClick={(e) => {
         if (e.target === dialog.current) onClose();
       }}
-      className="w-[calc(100%-2rem)] max-w-md rounded-2xl border border-zinc-700 bg-zinc-900 p-0 text-white shadow-2xl backdrop:bg-black/70"
+      className="w-[calc(100%-2rem)] max-w-md rounded-2xl border border-[#132b4c]/15 bg-white p-0 text-[#132b4c] shadow-2xl backdrop:bg-[#0c1d36]/45"
       aria-labelledby="login-title"
     >
-      <div className="p-7 sm:p-9">
+      <div className="relative p-7 sm:p-9">
         <button
           type="button"
           onClick={onClose}
           aria-label={zh ? "关闭登录弹框" : "Close sign-in dialog"}
-          className="absolute right-4 top-3 rounded p-2 text-zinc-400 hover:text-white"
+          className="absolute right-4 top-3 rounded-lg p-2 text-[#526780] hover:bg-[#edf5ff] hover:text-[#0070dc] transition-colors"
         >
           ✕
         </button>
-        <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-xl border border-cyan-400/30 bg-cyan-400/10 text-xl text-cyan-300">
-          @
+        <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl border border-[#0070dc]/15 bg-[#f6faff]">
+          <AIArkMailLogo idPrefix="loginArk" size={40} />
         </div>
-        <h2 id="login-title" className="text-2xl font-semibold">
+        <h2 id="login-title" className="text-2xl font-bold text-[#0c1d36]">
           {zh ? "登录 AIArk" : "Sign in to AIArk"}
         </h2>
-        <p className="mb-7 mt-3 text-sm leading-6 text-zinc-400">
+        <p className="mb-7 mt-2.5 text-sm leading-6 text-[#526780]">
           {zh
             ? "管理 API Key、邮箱和账户信息。每个账号最多 3 个免费 Key，共享使用额度。"
             : "Create free API keys and connect email to your app. Up to 3 keys per account, with shared usage limits."}
@@ -127,7 +128,7 @@ export function LoginDialog({
               key={provider}
               disabled={!!busy || !config.authEnabled}
               onClick={() => void signIn(provider)}
-              className="flex w-full items-center justify-center gap-3 rounded-lg border border-zinc-600 bg-zinc-800 px-4 py-3.5 font-medium hover:border-zinc-400 hover:bg-zinc-700 disabled:cursor-not-allowed disabled:opacity-50"
+              className="flex w-full items-center justify-center gap-3 rounded-xl border border-[#132b4c]/15 bg-[#f8fbff] px-4 py-3.5 font-semibold text-[#132b4c] hover:border-[#0070dc]/40 hover:bg-[#edf5ff] hover:text-[#0070dc] disabled:cursor-not-allowed disabled:opacity-50 transition-colors"
             >
               <img
                 src={
@@ -137,7 +138,10 @@ export function LoginDialog({
                 }
                 alt=""
                 aria-hidden="true"
-                className="h-5 w-5 shrink-0 object-contain"
+                className={
+                  "h-5 w-5 shrink-0 object-contain" +
+                  (provider === "github" ? " invert" : "")
+                }
               />
               {busy === provider
                 ? zh
@@ -150,18 +154,18 @@ export function LoginDialog({
           ))}
         </div>
         {!config.authEnabled && (
-          <p role="status" className="mt-4 text-sm text-amber-300">
+          <p role="status" className="mt-4 text-sm text-amber-600">
             {zh
               ? "登录服务正在配置中，请稍后再试。"
               : "Sign-in is being configured. Please check back soon."}
           </p>
         )}
         {error && (
-          <p role="alert" className="mt-4 text-sm text-red-300">
+          <p role="alert" className="mt-4 text-sm text-red-600">
             {error}
           </p>
         )}
-        <p className="mt-6 text-xs leading-5 text-zinc-500">
+        <p className="mt-6 text-xs leading-5 text-[#7288a2]">
           {zh
             ? "无需信用卡。为保证服务可用，API 设有每日额度。"
             : "No credit card required. Daily quotas keep the service available."}

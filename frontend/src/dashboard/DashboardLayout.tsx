@@ -9,12 +9,14 @@ import {
 import { useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { LoginDialog, useAccount } from "../components/Account";
+import { AIArkMailLogo } from "../components/icons/AIArkMailLogo";
 import { Icon } from "./Icon";
 import "./dashboard.css";
 
-const aiGradientStyle = {
+const aiBlueGradientStyle = {
   fontStyle: "normal" as const,
-  backgroundImage: "linear-gradient(135deg, #A3F07A 0%, #34D399 100%)",
+  backgroundImage:
+    "linear-gradient(135deg, #1694F6 0%, #0070DC 55%, #0052B4 100%)",
   WebkitBackgroundClip: "text",
   backgroundClip: "text",
   color: "transparent",
@@ -30,18 +32,18 @@ export function DashboardLayout() {
     [signoutError, setSignoutError] = useState("");
   const [theme, setTheme] = useState<"dark" | "light">(() => {
     try {
-      return localStorage.getItem("vmail-dashboard-theme") === "light"
-        ? "light"
-        : "dark";
+      return localStorage.getItem("aiark-dashboard-theme") === "dark"
+        ? "dark"
+        : "light";
     } catch {
-      return "dark";
+      return "light";
     }
   });
   const toggleTheme = () => {
     const next = theme === "dark" ? "light" : "dark";
     setTheme(next);
     try {
-      localStorage.setItem("vmail-dashboard-theme", next);
+      localStorage.setItem("aiark-dashboard-theme", next);
     } catch {}
   };
   const location = useLocation(),
@@ -117,11 +119,9 @@ export function DashboardLayout() {
     return (
       <div className="dashboard-app dashboard-gate" data-theme={theme}>
         <Link className="dash-brand" to="/">
-          <span className="brand-mark">
-            <Icon name="mail" />
-          </span>
+          <AIArkMailLogo idPrefix="dashGateArk" size={44} />
           <span>
-            <em style={aiGradientStyle}>AI</em>Ark
+            <em style={aiBlueGradientStyle}>AI</em>Ark
           </span>
         </Link>
         <h1>{zh ? "登录控制台" : "Sign in to your dashboard"}</h1>
@@ -152,11 +152,9 @@ export function DashboardLayout() {
       )}
       <aside className={"dash-sidebar " + (open ? "is-open" : "")}>
         <Link to="/dashboard" className="dash-brand">
-          <span className="brand-mark">
-            <Icon name="mail" />
-          </span>
+          <AIArkMailLogo idPrefix="dashArk" size={38} />
           <span>
-            <em style={aiGradientStyle}>AI</em>Ark
+            <em style={aiBlueGradientStyle}>AI</em>Ark
           </span>
         </Link>
         <button

@@ -235,7 +235,7 @@ export function ApiKeys() {
                   siteKey={config.turnstileKey}
                   onSuccess={setToken}
                   onExpire={() => setToken("")}
-                  options={{ theme: "dark" }}
+                  options={{ theme: "light" }}
                 />
               )}
               <p className="text-xs text-zinc-500">

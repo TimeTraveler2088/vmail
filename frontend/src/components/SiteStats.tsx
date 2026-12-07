@@ -6,7 +6,6 @@ import UserCircleIcon from "./icons/UserCircleIcon";
 import ApiIcon from "./icons/ApiIcon";
 import ServerIcon from "./icons/ServerIcon";
 
-// vmail.dev 域名的历史数据基础值
 const VMAIL_DEV_BASE_STATS = {
   totalAddressesCreated: 56023,
   totalEmailsReceived: 1342678,
@@ -14,14 +13,12 @@ const VMAIL_DEV_BASE_STATS = {
   totalApiCalls: 15734,
 };
 
-// 检查是否是 vmail.dev 域名
 function isVmailDev(): boolean {
   return (
     typeof window !== "undefined" && window.location.hostname === "vmail.dev"
   );
 }
 
-// 格式化数字，添加千分位分隔符
 function formatNumber(num: number): string {
   return num.toLocaleString();
 }
@@ -36,10 +33,8 @@ interface StatCardProps {
 function StatCard({ icon, label, value, color }: StatCardProps) {
   return (
     <div className="site-stat-card">
-      <div className={`p-2 rounded-full mb-2 ${color}`}>{icon}</div>
-      <span className="site-stat-value">
-        {formatNumber(value)}
-      </span>
+      <div className={`rounded-xl ${color}`}>{icon}</div>
+      <span className="site-stat-value">{formatNumber(value)}</span>
       <span className="site-stat-label">{label}</span>
     </div>
   );
@@ -92,7 +87,10 @@ export function SiteStats() {
       <div className="site-stats">
         <div className="site-stats-grid animate-pulse">
           {[...Array(4)].map((_, i) => (
-            <div key={i} className="h-20 bg-zinc-700/50 rounded-lg"></div>
+            <div
+              key={i}
+              className="h-20 bg-[#edf5ff] border border-[#132b4c]/10 rounded-xl"
+            ></div>
           ))}
         </div>
       </div>
@@ -107,31 +105,30 @@ export function SiteStats() {
     <div className="site-stats">
       <div className="site-stats-grid">
         <StatCard
-          icon={<UserCircleIcon className="w-5 h-5 text-cyan-400" />}
+          icon={<UserCircleIcon className="w-5 h-5 text-[#0070dc]" />}
           label={t("Addresses Created")}
           value={stats.totals.totalAddressesCreated}
-          color="bg-cyan-500/10"
+          color="bg-[#edf5ff]"
         />
         <StatCard
-          icon={<MailIcon className="w-5 h-5 text-cyan-400" />}
+          icon={<MailIcon className="w-5 h-5 text-[#0070dc]" />}
           label={t("Emails Received")}
           value={stats.totals.totalEmailsReceived}
-          color="bg-cyan-500/10"
+          color="bg-[#edf5ff]"
         />
         <StatCard
-          icon={<ApiIcon className="w-5 h-5 text-cyan-400" />}
+          icon={<ApiIcon className="w-5 h-5 text-[#0070dc]" />}
           label={t("API Keys Created")}
           value={stats.totals.totalApiKeysCreated}
-          color="bg-cyan-500/10"
+          color="bg-[#edf5ff]"
         />
         <StatCard
-          icon={<ServerIcon className="w-5 h-5 text-cyan-400" />}
+          icon={<ServerIcon className="w-5 h-5 text-[#0070dc]" />}
           label={t("API Calls")}
           value={stats.totals.totalApiCalls}
-          color="bg-cyan-500/10"
+          color="bg-[#edf5ff]"
         />
       </div>
-
     </div>
   );
 }

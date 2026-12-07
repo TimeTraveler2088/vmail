@@ -78,18 +78,18 @@ export function ApiDocs() {
   ];
 
   return (
-    <main className="public-docs mx-auto w-full max-w-5xl px-5 pb-20 pt-28 text-white md:px-10">
+    <main className="public-docs mx-auto w-full max-w-5xl px-5 pb-20 pt-28 text-[#132b4c] md:px-10">
       <div className="mb-10">
         <h1 className="text-4xl font-semibold">
           {zh ? "API 文档" : "API documentation"}
         </h1>
-        <p className="my-4 text-zinc-400">
+        <p className="my-4 text-[#526780]">
           {zh
             ? "通过 REST API 创建临时邮箱、查询邮件列表、读取和删除邮件。"
             : "Create mailboxes, list messages, and read or delete email through the REST API."}
         </p>
-        <div className="flex flex-wrap items-center gap-4 rounded-xl border border-zinc-700 p-5">
-          <p className="flex-1 text-sm text-zinc-400">
+        <div className="flex flex-wrap items-center gap-4 rounded-xl border border-[#132b4c]/12 bg-white shadow-sm p-5">
+          <p className="flex-1 text-sm text-[#526780]">
             {zh
               ? "登录后可免费创建 API Key，每个账号最多 3 个，共享每日 260 次调用与 5 个新建邮箱额度。"
               : "Sign in to create up to 3 free API keys sharing 260 daily requests and 5 new mailboxes per day."}
@@ -97,14 +97,14 @@ export function ApiDocs() {
           {account ? (
             <Link
               to="/dashboard/keys"
-              className="rounded-lg bg-cyan-400 px-4 py-2 text-sm font-semibold text-zinc-950"
+              className="aiark-primary-btn rounded-xl px-4 py-2.5 text-sm font-bold text-white"
             >
               {zh ? "管理 API Key" : "Manage API keys"}
             </Link>
           ) : (
             <button
               onClick={() => setLogin(true)}
-              className="rounded-lg bg-cyan-400 px-4 py-2 text-sm font-semibold text-zinc-950"
+              className="aiark-primary-btn rounded-xl px-4 py-2.5 text-sm font-bold text-white"
             >
               {zh ? "登录获取 API Key" : "Sign in for API keys"}
             </button>
@@ -112,10 +112,10 @@ export function ApiDocs() {
         </div>
       </div>{" "}
       <section className="space-y-6">
-        <div className="rounded-xl border border-zinc-700 p-5 text-sm leading-7 text-zinc-400">
+        <div className="rounded-xl border border-[#132b4c]/12 bg-white shadow-sm p-5 text-sm leading-7 text-[#526780]">
           <p>
             Base URL:{" "}
-            <code className="break-all text-cyan-200">
+            <code className="break-all text-[#0070dc] font-semibold">
               {window.location.origin}/api/v1
             </code>
           </p>
@@ -128,22 +128,22 @@ export function ApiDocs() {
         <h2 className="text-2xl font-semibold">
           {zh ? "快速开始" : "Quick start"}
         </h2>
-        <p className="text-sm leading-6 text-zinc-400">
+        <p className="text-sm leading-6 text-[#526780]">
           {zh
             ? "通过 Authorization: Bearer 或 X-API-Key 请求头传入密钥。密钥只能在服务端使用，请勿放入公开的前端代码。"
             : "Pass your key in the Authorization: Bearer or X-API-Key header. Keep it on your server; never expose it in public frontend code."}
         </p>
-        <div className="relative rounded-xl border border-zinc-700 bg-black/30 p-5">
+        <div className="relative rounded-xl border border-[#132b4c]/15 bg-[#0d1d35] shadow-md p-5">
           <div className="absolute right-3 top-3">
             <CopyButton text={sample} />
           </div>
-          <pre className="overflow-x-auto pr-7 text-xs leading-7 text-cyan-100">
+          <pre className="overflow-x-auto pr-7 text-xs leading-7 text-[#dbeafe]">
             <code>{sample}</code>
           </pre>
         </div>
-        <div className="overflow-x-auto rounded-xl border border-zinc-700">
+        <div className="overflow-x-auto rounded-xl border border-[#132b4c]/12 bg-white shadow-sm">
           <table className="w-full text-left text-sm">
-            <thead className="bg-zinc-800 text-zinc-400">
+            <thead className="bg-[#f6faff] text-[#526780]">
               <tr>
                 <th className="p-4">Method</th>
                 <th className="p-4">Endpoint</th>
@@ -152,38 +152,38 @@ export function ApiDocs() {
             </thead>
             <tbody>
               {endpoints.map(([method, path, description]) => (
-                <tr key={method + path} className="border-t border-zinc-800">
-                  <td className="p-4 font-mono text-xs text-cyan-300">
+                <tr key={method + path} className="border-t border-[#132b4c]/10">
+                  <td className="p-4 font-mono text-xs text-[#0070dc] font-bold">
                     {method}
                   </td>
                   <td className="p-4 font-mono text-xs">{path}</td>
-                  <td className="p-4 text-zinc-400">{description}</td>
+                  <td className="p-4 text-[#526780]">{description}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
-        <p className="text-sm leading-7 text-zinc-400">
+        <p className="text-sm leading-7 text-[#526780]">
           {zh
             ? "创建请求支持 localPart、domain、expiresIn（60–86400 秒）。邮箱属于账号，3 个 Key 均可访问，同时最多保持 10 个有效邮箱。列表最多返回 50 封摘要，使用 pagination.nextCursor 获取下一页，不提供总数和页码。"
             : "Creation accepts localPart, domain and expiresIn (60–86400 seconds). Mailboxes belong to your account (up to 10 active at once) and are accessible with any of your 3 keys. Lists return up to 50 summaries; pass pagination.nextCursor for the next page. Total counts and page numbers are not returned."}
         </p>
-        <div className="rounded-xl border border-zinc-700 p-5 text-sm leading-7 text-zinc-400">
-          <h3 className="mb-3 font-medium text-white">
+        <div className="rounded-xl border border-[#132b4c]/12 bg-white shadow-sm p-5 text-sm leading-7 text-[#526780]">
+          <h3 className="mb-3 font-medium text-[#0c1d36]">
             {zh ? "额度与轮询" : "Quotas and polling"}
           </h3>
-          <div className="mb-4 overflow-x-auto rounded-lg border border-zinc-800">
+          <div className="mb-4 overflow-x-auto rounded-lg border border-[#132b4c]/10">
             <table className="w-full text-left text-sm">
               <tbody>
                 {quotas.map(([label, value]) => (
                   <tr
                     key={label}
-                    className="border-t border-zinc-800 first:border-t-0"
+                    className="border-t border-[#132b4c]/10 first:border-t-0"
                   >
-                    <td className="whitespace-nowrap p-3 font-medium text-zinc-200">
+                    <td className="whitespace-nowrap p-3 font-medium text-[#0c1d36]">
                       {label}
                     </td>
-                    <td className="p-3 text-zinc-400">{value}</td>
+                    <td className="p-3 text-[#526780]">{value}</td>
                   </tr>
                 ))}
               </tbody>

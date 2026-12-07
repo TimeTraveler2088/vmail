@@ -3,13 +3,11 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Turnstile } from "@marsidev/react-turnstile";
 import { useTranslation } from "react-i18next";
 import Cookies from "js-cookie";
-// feat: 导入全局 toast
 import { toast } from "react-hot-toast";
 
 import { SiteStats } from "../components/SiteStats";
 import { MailList } from "../components/MailList.tsx";
 import { CopyButton } from "../components/CopyButton.tsx";
-// feat: 导入 loginByPassword
 import {
   getEmails,
   getEmailById,
@@ -21,27 +19,23 @@ import {
 } from "../services/api.ts";
 import { useConfig } from "../hooks/useConfig.ts";
 
-// feat: 导入密码模态框和相关 hook
 import { usePasswordModal } from "../components/password.tsx";
 import PasswordIcon from "../components/icons/Password.tsx";
-import Close from "../components/icons/Close.tsx"; // 导入关闭图标
+import Close from "../components/icons/Close.tsx";
 
-// 图标导入
 import ShieldCheck from "../components/icons/ShieldCheck.tsx";
 import ServerIcon from "../components/icons/ServerIcon.tsx";
 import GlobeAltIcon from "../components/icons/GlobeAltIcon.tsx";
 
-// refactor: 将导入从 'database' 包更改为本地的类型定义文件
 import type { Email } from "../database_types.ts";
 import { InfoModal } from "../components/InfoModal.tsx";
 import { MailDetail } from "./MailDetail.tsx";
-// feat: 导入倒计时组件
 import { CountdownTimer } from "../components/CountdownTimer.tsx";
-// feat: 导入发件弹窗
 import { useSenderModal } from "../components/sender.tsx";
 
-const aiGradientStyle = {
-  backgroundImage: "linear-gradient(135deg, #A3F07A 0%, #34D399 100%)",
+const aiBlueGradientStyle = {
+  backgroundImage:
+    "linear-gradient(135deg, #1694F6 0%, #0070DC 55%, #0052B4 100%)",
   WebkitBackgroundClip: "text",
   backgroundClip: "text",
   color: "transparent",
@@ -54,7 +48,6 @@ export function Home() {
   const zh = i18n.language.startsWith("zh");
   const queryClient = useQueryClient();
 
-  // 状态管理
   const [address, setAddress] = useState<string | undefined>(() =>
     Cookies.get("userMailbox"),
   );
@@ -78,7 +71,7 @@ export function Home() {
       );
     }
   }, [address, mailboxToken, config.upgradeNotice, t]);
-  // feat: 新增状态，用于存储邮箱过期时间戳
+
   const [expiryTimestamp, setExpiryTimestamp] = useState<number | undefined>(
     () => {
       const expiry = Cookies.get("emailExpiry");
@@ -87,34 +80,28 @@ export function Home() {
   );
   const [turnstileToken, setTurnstileToken] = useState<string>("");
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
-  const [selectedEmail, setSelectedEmail] = useState<Email | null>(null); // 新增状态，用于存储当前选中的邮件
+  const [selectedEmail, setSelectedEmail] = useState<Email | null>(null);
   const [selectedDomain, setSelectedDomain] = useState<string>(
     config.emailDomain[0],
-  ); // feat: 新增状态，用于存储当前选中的域名
-  const [showEmailModal, setShowEmailModal] = useState(false); // feat: 新增状态，用于控制邮件详情模态框的显示
+  );
+  const [showEmailModal, setShowEmailModal] = useState(false);
   const [showPromoModal, setShowPromoModal] = useState(() => {
-    // 如果未启用推广，不弹出
     if (!config.showAff) return false;
-    // 检查是否已经显示过弹框（使用 localStorage）
     const hasShown = localStorage.getItem("aiark_promo_shown");
-    return !hasShown; // 如果没显示过，则自动弹出
+    return !hasShown;
   });
 
-  // feat: 初始化密码模态框
   const { PasswordModal, setShowPasswordModal } = usePasswordModal();
   const [isLoggingIn, setIsLoggingIn] = useState(false);
 
-  // feat: 初始化发件弹窗
   const { SenderModal, setShowSenderModal } = useSenderModal(
     address || "",
     mailboxToken,
   );
   const canSendEmails = Boolean(address && mailboxToken && config.sendChannel);
 
-  // feat: 新增状态，用于跟踪当前邮箱地址是否曾经收到过邮件
   const [hasReceivedEmail, setHasReceivedEmail] = useState(false);
 
-  // 使用 React Query 获取邮件列表
   const {
     data: emails = [],
     isLoading,
@@ -124,9 +111,9 @@ export function Home() {
   } = useQuery<Email[], Error>({
     queryKey: ["emails", address],
     queryFn: () => getEmails(address!, 50),
-    enabled: !!address && !!mailboxToken, // 只有在 address 存在时才执行查询
+    enabled: !!address && !!mailboxToken,
     refetchInterval: false,
-    retry: false, // 失败后不自动重试
+    retry: false,
   });
 
   useEffect(() => {
@@ -167,41 +154,38 @@ export function Home() {
     }
   }, [address, mailboxMeta, queryClient]);
 
-  // feat: 将密码提示封装成一个函数，并用 useCallback 包裹以优化性能。
-  // refactor: 移除自定义的 toast.custom, 使用全局 toast
   const showPasswordToast = useCallback(
     (password: string) => {
       toast(
         (toastInstance) => (
-          // 优化：为弹窗添加独立的标题栏和关闭按钮，并调整整体样式
-          <div className="w-full max-w-lg p-4 bg-slate-800 text-white rounded-lg shadow-lg border border-slate-700">
-            {/* 标题栏：包含图标、标题和关闭按钮 */}
-            <div className="flex items-center justify-between pb-2 mb-3 border-b border-slate-700">
+          <div className="w-full max-w-lg p-4 bg-white text-[#132b4c] rounded-xl shadow-xl border border-[#132b4c]/15">
+            <div className="flex items-center justify-between pb-2.5 mb-3 border-b border-[#132b4c]/10">
               <div className="flex items-center gap-2">
-                <PasswordIcon className="h-6 w-6 text-cyan-400" />
-                <h3 className="text-lg font-semibold">{t("View password")}</h3>
+                <PasswordIcon className="h-5 w-5 text-[#0070dc]" />
+                <h3 className="text-base font-bold text-[#0c1d36]">
+                  {t("View password")}
+                </h3>
               </div>
               <button
                 onClick={() => toast.dismiss(toastInstance.id)}
-                className="p-1 rounded-full text-gray-400 hover:bg-slate-700 hover:text-white focus:outline-none focus:ring-2 focus:ring-cyan-500"
+                className="p-1 rounded-lg text-[#526780] hover:bg-[#edf5ff] hover:text-[#0070dc] focus:outline-none focus:ring-2 focus:ring-[#1694f6]"
                 aria-label="Close"
               >
-                <Close className="h-5 w-5" />
+                <Close className="h-4 w-4" />
               </button>
             </div>
 
-            {/* 内容区域 */}
             <div>
-              <p className="text-sm text-gray-300">
+              <p className="text-sm text-[#526780]">
                 {t("Save your password and continue using this email in 1 day")}
               </p>
-              <div className="mt-2 flex items-center text-sm bg-slate-700 px-2 py-1 rounded">
-                <span className="flex-1 font-mono break-all text-gray-100">
+              <div className="mt-2.5 flex items-center text-sm bg-[#f6faff] border border-[#0070dc]/20 px-3 py-2 rounded-lg">
+                <span className="flex-1 font-mono break-all text-[#0c1d36]">
                   {password}
                 </span>
                 <CopyButton text={password} className="p-1" />
               </div>
-              <p className="mt-3 text-xs text-yellow-400">
+              <p className="mt-3 text-xs text-amber-600 font-medium">
                 {t(
                   "Remember your password, otherwise your email will expire and cannot be retrieved",
                 )}
@@ -210,10 +194,9 @@ export function Home() {
           </div>
         ),
         {
-          id: "password-notification", // 防止重复通知
-          duration: 5000, // 5秒后自动关闭
+          id: "password-notification",
+          duration: 5000,
           position: "top-center",
-          // 优化：移除默认样式，让自定义组件完全控制外观
           style: {
             background: "transparent",
             border: "none",
@@ -226,30 +209,23 @@ export function Home() {
     [t],
   );
 
-  // feat: 当弹框关闭时，记录到 localStorage
   useEffect(() => {
     if (!showPromoModal) {
       localStorage.setItem("aiark_promo_shown", "true");
     }
   }, [showPromoModal]);
 
-  // feat(fix): 使用useEffect来检测新邮件、显示密码通知，并控制”查看密码”按钮的可见性
   const prevEmailsLength = useRef(emails.length);
   useEffect(() => {
-    // 修复：只要邮件列表不为空，就确保 hasReceivedEmail 状态为 true。
-    // 这修复了从其他页面导航回来时，因组件重新挂载导致状态重置、图标不显示的问题。
     if (emails.length > 0 && !hasReceivedEmail) {
       setHasReceivedEmail(true);
     }
 
-    // 当用户停止使用邮箱时（地址被清除），重置状态并关闭通知
     if (!address) {
       setHasReceivedEmail(false);
-      // feat: 清除过期时间戳状态
       setExpiryTimestamp(undefined);
       toast.dismiss("password-notification");
     } else {
-      // feat: 当地址存在时，尝试读取过期时间 cookie
       const expiry = Cookies.get("emailExpiry");
       if (expiry && !expiryTimestamp) {
         setExpiryTimestamp(parseInt(expiry, 10));
@@ -259,7 +235,6 @@ export function Home() {
     prevEmailsLength.current = emails.length;
   }, [emails, address, hasReceivedEmail, expiryTimestamp]);
 
-  // 创建新邮箱地址的处理函数
   const handleCreateAddress = async () => {
     const requireTurnstile = config.turnstileEnabled;
 
@@ -274,11 +249,10 @@ export function Home() {
         requireTurnstile ? turnstileToken : undefined,
       );
       const mailbox = authorization.mailbox;
-      // feat: 计算并存储过期时间戳 (当前时间 + 24小时)
       const now = Date.now();
       const expires = now + 24 * 60 * 60 * 1000;
-      Cookies.set("userMailbox", mailbox, { expires: 1 }); // cookie 有效期1天
-      Cookies.set("emailExpiry", expires.toString(), { expires: 1 }); // 存储过期时间戳
+      Cookies.set("userMailbox", mailbox, { expires: 1 });
+      Cookies.set("emailExpiry", expires.toString(), { expires: 1 });
       if (authorization.mailboxToken) {
         Cookies.set("mailboxToken", authorization.mailboxToken, { expires: 1 });
       } else {
@@ -286,37 +260,33 @@ export function Home() {
       }
       setAddress(mailbox);
       setMailboxToken(authorization.mailboxToken || "");
-      setExpiryTimestamp(expires); // 更新状态
-      setHasReceivedEmail(false); // 重置接收邮件状态
-      toast.success(t("Email created successfully")); // feat: 使用全局 toast 提示
+      setExpiryTimestamp(expires);
+      setHasReceivedEmail(false);
+      toast.success(t("Email created successfully"));
     } catch (error) {
       toast.error(t("Failed to verify captcha"));
       console.error("Turnstile verification failed:", error);
     }
   };
 
-  // 停止使用当前邮箱地址
   const handleStopAddress = () => {
     Cookies.remove("userMailbox");
     Cookies.remove("mailboxToken");
-    // feat: 移除过期时间 cookie
     Cookies.remove("emailExpiry");
     setAddress(undefined);
     setMailboxToken("");
     mailboxMetaSignatureRef.current = null;
-    setHasReceivedEmail(false); // 重置状态
-    setSelectedEmail(null); // 清除选中的邮件
-    setExpiryTimestamp(undefined); // 清除过期时间状态
-    queryClient.invalidateQueries({ queryKey: ["emails"] }); // 清理缓存
+    setHasReceivedEmail(false);
+    setSelectedEmail(null);
+    setExpiryTimestamp(undefined);
+    queryClient.invalidateQueries({ queryKey: ["emails"] });
   };
 
-  // feat: 手动刷新邮件
   const handleRefresh = () => {
     refetch();
     toast.success(t("Mailbox refreshed"));
   };
 
-  // 修改：将延长邮箱有效期改为重置邮箱有效期
   const handleResetExpiry = useCallback(async () => {
     if (mailboxToken) {
       try {
@@ -329,35 +299,31 @@ export function Home() {
       }
     }
 
-    // feat: 计算新的过期时间戳 (当前时间 + 24小时)
     const newExpiry = Date.now() + 24 * 60 * 60 * 1000;
-    // 计算新的 Cookie 过期时间（相对于当前时间1天）
     const cookieExpires = new Date(Date.now() + 24 * 60 * 60 * 1000);
 
     Cookies.set("emailExpiry", newExpiry.toString(), {
       expires: cookieExpires,
-    }); // 更新 Cookie，有效期设为从现在起1天
-    setExpiryTimestamp(newExpiry); // 更新状态
-    toast.success(t("Validity reset successfully")); // 修改：显示重置成功提示
+    });
+    setExpiryTimestamp(newExpiry);
+    toast.success(t("Validity reset successfully"));
   }, [mailboxToken, t]);
 
-  // 删除邮件的 useMutation hook
   const deleteMutation = useMutation({
     mutationFn: (ids: string[]) => deleteEmails(ids),
     onSuccess: () => {
-      toast.success(t("Emails deleted successfully")); // feat: 使用全局 toast 提示
-      setSelectedIds([]); // 清空选择
+      toast.success(t("Emails deleted successfully"));
+      setSelectedIds([]);
       if (selectedEmail && selectedIds.includes(selectedEmail.id)) {
-        setSelectedEmail(null); // 如果删除的邮件是被选中的，则清除
+        setSelectedEmail(null);
       }
-      queryClient.invalidateQueries({ queryKey: ["emails", address] }); // 刷新列表
+      queryClient.invalidateQueries({ queryKey: ["emails", address] });
     },
     onError: () => {
-      toast.error(t("Failed to delete emails")); // feat: 使用全局 toast 提示
+      toast.error(t("Failed to delete emails"));
     },
   });
 
-  // 定义 handleDeleteEmails 函数
   const handleDeleteEmails = (ids: string[]) => {
     if (ids.length === 0) {
       toast.error(t("Please select emails to delete"));
@@ -366,14 +332,10 @@ export function Home() {
     deleteMutation.mutate(ids);
   };
 
-  // feat: 处理密码登录的函数
-  // fix: 移除登录时的 turnstile token 校验逻辑
   const handleLogin = async (password: string) => {
     setIsLoggingIn(true);
     try {
-      // fix: 调用更新后的 loginByPassword 函数，不再传递 token
       const data = await loginByPassword(password);
-      // feat: 登录成功后也设置过期时间戳
       const now = Date.now();
       const expires = now + 24 * 60 * 60 * 1000;
       Cookies.set("userMailbox", data.address, { expires: 1 });
@@ -385,11 +347,10 @@ export function Home() {
       }
       setAddress(data.address);
       setMailboxToken(data.mailboxToken || "");
-      setExpiryTimestamp(expires); // 更新状态
-      setShowPasswordModal(false); // 关闭模态框
+      setExpiryTimestamp(expires);
+      setShowPasswordModal(false);
       toast.success(t("Login successful"));
     } catch (error: any) {
-      // fix: 使用 i18n 翻译错误信息
       toast.error(`${t("Login failed")}: ${t(error.message)}`);
     } finally {
       setIsLoggingIn(false);
@@ -404,12 +365,10 @@ export function Home() {
     }
   };
 
-  // 新增：关闭邮件详情
   const handleCloseDetail = () => {
     setSelectedEmail(null);
   };
 
-  // feat: 新增处理函数，用于在模态框中显示邮件
   const handleExpandEmail = () => {
     setShowEmailModal(true);
   };
@@ -440,26 +399,26 @@ export function Home() {
           setShowModal={setShowPromoModal}
           title={zh ? "AIArk · AI商店" : "AIArk · AI Store"}
         >
-          <div className="space-y-4 text-gray-200">
+          <div className="space-y-4 text-[#526780]">
             <div className="text-center">
-              <p className="text-base font-semibold text-cyan-400 mb-1">
+              <p className="text-base font-bold text-[#0070dc] mb-1">
                 {promoText}
               </p>
-              <p className="text-xs text-gray-400">
+              <p className="text-xs text-[#7288a2]">
                 {zh
                   ? "一站式 AI 账号、API 密钥与订阅充值服务"
                   : "One-stop service for AI accounts, API keys, and subscription top-ups"}
               </p>
             </div>
 
-            <div className="bg-slate-700/50 rounded-lg p-3 space-y-2">
-              <h3 className="text-xs font-semibold text-white flex items-center gap-1.5">
-                <span className="text-cyan-400">✨</span>{" "}
+            <div className="bg-[#f6faff] border border-[#0070dc]/15 rounded-xl p-4 space-y-2.5">
+              <h3 className="text-xs font-bold text-[#0c1d36] flex items-center gap-1.5">
+                <span className="text-[#0070dc]">✨</span>{" "}
                 {zh ? "主营服务" : "Featured Services"}
               </h3>
-              <ul className="space-y-1.5 text-xs">
+              <ul className="space-y-1.5 text-xs text-[#132b4c]">
                 <li className="flex items-start gap-1.5">
-                  <span className="text-green-400 mt-0.5">✓</span>
+                  <span className="text-[#0070dc] font-bold mt-0.5">✓</span>
                   <span>
                     {zh
                       ? "支持 Muse、ChatGPT、Gemini、Claude Code、Codex"
@@ -467,7 +426,7 @@ export function Home() {
                   </span>
                 </li>
                 <li className="flex items-start gap-1.5">
-                  <span className="text-green-400 mt-0.5">✓</span>
+                  <span className="text-[#0070dc] font-bold mt-0.5">✓</span>
                   <span>
                     {zh
                       ? "提供成品账号、API 额度及订阅代充"
@@ -475,7 +434,7 @@ export function Home() {
                   </span>
                 </li>
                 <li className="flex items-start gap-1.5">
-                  <span className="text-green-400 mt-0.5">✓</span>
+                  <span className="text-[#0070dc] font-bold mt-0.5">✓</span>
                   <span>
                     {zh
                       ? "稳定交付，即买即用"
@@ -486,12 +445,11 @@ export function Home() {
             </div>
 
             <div className="pt-1">
-              {/* 如需跳转独立的 AIArk · AI商店网址，直接替换下面的 href */}
               <a
                 href="https://aiark.cc"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="block w-full text-center rounded-lg bg-gradient-to-r from-cyan-500 to-blue-600 px-5 py-3 font-bold text-white shadow-lg shadow-cyan-500/50 hover:shadow-cyan-500/70 hover:scale-[1.02] transition-all duration-200"
+                className="aiark-primary-btn block w-full text-center rounded-xl px-5 py-3 font-bold text-white"
               >
                 {zh ? "前往 AIArk · AI商店查看" : "Visit AI Store"}
               </a>
@@ -499,48 +457,48 @@ export function Home() {
           </div>
         </InfoModal>
       )}
-      <div className="home-sidebar flex flex-col text-white items-start gap-2">
+      <div className="home-sidebar flex flex-col text-[#132b4c] items-start gap-3">
         {/* 左侧信息面板 */}
-        <div className="w-full mb-4 md:max-w-[350px] shrink-0 group group-hover:before:duration-500 group-hover:after:duration-500 after:duration-500 hover:border-cyan-600 hover:before:[box-shadow:_20px_20px_20px_30px_#438461] duration-500 before:duration-500 hover:duration-500 hover:after:-right-8 hover:before:right-12 hover:before:-bottom-8 hover:before:blur origin-left hover:decoration-2 relative bg-neutral-800 border text-left p-4 rounded-lg overflow-hidden border-cyan-50/20 before:absolute before:w-12 before:h-12 before:content[''] before:right-1 before:top-1 before:z-10 before:bg-emerald-700 before:rounded-full before:blur-lg  after:absolute after:z-10 after:w-20 after:h-20 after:content['']  after:bg-lime-200 after:right-8 after:top-3 after:rounded-full after:blur-lg">
-          <h1 className="text-gray-50 text-xl font-bold mb-3 group-hover:text-cyan-500 duration-500">
-            <span style={aiGradientStyle}>AI</span>Ark{" "}
+        <div className="w-full mb-2 md:max-w-[350px] shrink-0 relative bg-white border border-[#132b4c]/10 hover:border-[#0070dc]/30 text-left p-5 rounded-2xl overflow-hidden shadow-[0_8px_28px_rgba(19,43,76,0.06)] transition-all duration-300 before:pointer-events-none before:absolute before:w-28 before:h-28 before:-right-8 before:-top-8 before:bg-[#1694f6]/15 before:rounded-full before:blur-2xl">
+          <h1 className="text-[#0c1d36] text-xl font-extrabold mb-3 relative z-10 tracking-tight">
+            <span style={aiBlueGradientStyle}>AI</span>Ark{" "}
             {zh ? "临时邮箱" : "Temp Mail"}
           </h1>
           {config.showAff && (
             <button
               type="button"
               onClick={() => setShowPromoModal(true)}
-              className="mb-6 text-left text-sm text-cyan-400 hover:text-cyan-300 transition-colors underline underline-offset-4 decoration-cyan-500/60"
+              className="mb-5 text-left text-sm font-semibold text-[#0070dc] hover:text-[#0052b4] transition-colors underline underline-offset-4 decoration-[#1694f6]/50 relative z-10"
             >
               {promoText}
             </button>
           )}
-          <div className="flex flex-col gap-4 text-sm text-gray-200">
+          <div className="flex flex-col gap-3.5 text-sm text-[#526780] relative z-10">
             <a
               href="https://aiark.cc"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center after:content-['↗'] gap-1.5 hover:text-cyan-400 transition-colors cursor-pointer"
+              className="flex items-center after:content-['↗'] gap-2 text-[#132b4c] font-medium hover:text-[#0070dc] transition-colors cursor-pointer"
             >
-              <GlobeAltIcon className="size-5 text-blue-400 shrink-0" />
+              <GlobeAltIcon className="size-5 text-[#0070dc] shrink-0" />
               {zh
                 ? "AIArk 官网：https://aiark.cc"
                 : "AIArk Website: https://aiark.cc"}
             </a>
-            <div className="flex items-center gap-1.5">
-              <ShieldCheck className="size-5 text-blue-400 shrink-0" />
+            <div className="flex items-center gap-2">
+              <ShieldCheck className="size-5 text-[#0070dc] shrink-0" />
               {zh
                 ? "免注册使用，保护隐私"
                 : "No registration required, privacy protected"}
             </div>
-            <div className="flex items-center gap-1.5">
-              <ServerIcon className="size-5 text-blue-400 shrink-0" />
+            <div className="flex items-center gap-2">
+              <ServerIcon className="size-5 text-[#0070dc] shrink-0" />
               {zh
                 ? "邮件24小时自动销毁"
                 : "Emails are automatically destroyed after 24 hours"}
             </div>
-            <div className="flex items-center gap-1.5">
-              <GlobeAltIcon className="size-5 text-blue-400 shrink-0" />
+            <div className="flex items-center gap-2">
+              <GlobeAltIcon className="size-5 text-[#0070dc] shrink-0" />
               {zh
                 ? "多个邮箱后缀，自由切换"
                 : "Multiple email domains, free to switch"}
@@ -550,15 +508,14 @@ export function Home() {
 
         {/* 根据是否存在邮箱地址显示不同内容 */}
         {address ? (
-          <div className="w-full md:max-w-[350px] mb-4">
-            <div className="mb-4 font-semibold text-sm">
+          <div className="w-full md:max-w-[350px] mb-4 bg-white border border-[#132b4c]/10 rounded-2xl p-5 shadow-[0_8px_28px_rgba(19,43,76,0.06)]">
+            <div className="mb-3 font-bold text-sm text-[#0c1d36]">
               {t("Email address")}
             </div>
-            <div className="flex items-center text-zinc-100 bg-white/10 backdrop-blur-xl shadow-inner px-4 py-4 rounded-md w-full">
-              <span className="truncate">{address}</span>
+            <div className="flex items-center text-[#0c1d36] font-mono text-sm bg-[#f6faff] border border-[#0070dc]/20 px-3.5 py-3.5 rounded-xl w-full">
+              <span className="truncate font-semibold">{address}</span>
               <CopyButton text={address} className="p-1 rounded-md ml-auto" />
             </div>
-            {/* 修改：将 onExtend 更改为 onReset 并传递 handleResetExpiry */}
             {expiryTimestamp && (
               <CountdownTimer
                 expiryTimestamp={expiryTimestamp}
@@ -567,23 +524,28 @@ export function Home() {
             )}
             <button
               onClick={handleStopAddress}
-              className="py-2.5 rounded-md w-full bg-cyan-600 hover:opacity-90 disabled:cursor-not-allowed disabled:bg-zinc-500"
+              className="aiark-primary-btn py-2.5 rounded-xl w-full font-bold text-sm"
             >
               {t("Stop")}
             </button>
           </div>
         ) : (
-          <div className="w-full md:max-w-[350px]">
-            {/* 邮箱域名后缀选择 */}
+          <div className="w-full md:max-w-[350px] bg-white border border-[#132b4c]/10 rounded-2xl p-5 shadow-[0_8px_28px_rgba(19,43,76,0.06)]">
             <div className="mb-4">
-              <div className="mb-3 font-semibold">{t("Domain")}</div>
+              <div className="mb-2.5 font-bold text-sm text-[#0c1d36]">
+                {t("Domain")}
+              </div>
               <select
                 value={selectedDomain}
                 onChange={(e) => setSelectedDomain(e.target.value)}
-                className="w-full p-2.5 rounded-md bg-white/10 text-white border border-cyan-50/20"
+                className="w-full p-2.5 rounded-xl bg-[#f6faff] text-[#132b4c] font-medium border border-[#132b4c]/15 focus:outline-none focus:border-[#1694f6] focus:ring-2 focus:ring-[#1694f6]/20"
               >
                 {config.emailDomain.map((domain) => (
-                  <option key={domain} value={domain} className="text-black">
+                  <option
+                    key={domain}
+                    value={domain}
+                    className="text-[#132b4c] bg-white"
+                  >
                     @{domain}
                   </option>
                 ))}
@@ -591,13 +553,15 @@ export function Home() {
             </div>
             {config.turnstileEnabled && (
               <div className="text-sm relative mb-4">
-                <div className="mb-3 font-semibold">{t("Validater")}</div>
-                <div className="[&_iframe]:!w-full h-[65px] max-w-full bg-gray-700">
+                <div className="mb-2.5 font-bold text-[#0c1d36]">
+                  {t("Validater")}
+                </div>
+                <div className="[&_iframe]:!w-full min-h-[65px] max-w-full rounded-xl overflow-hidden bg-[#f6faff]">
                   <Turnstile
-                    className="w-full border border-cyan-50/20"
+                    className="w-full"
                     siteKey={config.turnstileKey}
                     onSuccess={setTurnstileToken}
-                    options={{ theme: "dark", size: "flexible" }}
+                    options={{ theme: "light", size: "flexible" }}
                   />
                 </div>
               </div>
@@ -605,12 +569,12 @@ export function Home() {
             <button
               onClick={handleCreateAddress}
               disabled={config.turnstileEnabled && !turnstileToken}
-              className="py-2.5 rounded-md w-full bg-cyan-600 hover:opacity-90 disabled:cursor-not-allowed disabled:bg-zinc-500"
+              className="aiark-primary-btn py-3 rounded-xl w-full font-bold text-sm"
             >
               {t("Create temporary email")}
             </button>
             <p
-              className="mt-4 text-sm text-cyan-500 cursor-pointer"
+              className="mt-4 text-sm font-semibold text-[#0070dc] hover:text-[#0052b4] transition-colors cursor-pointer flex items-center"
               onClick={() => setShowPasswordModal(true)}
             >
               <PasswordIcon className="inline-block w-4 h-4 mr-2" />
@@ -620,8 +584,6 @@ export function Home() {
         )}
       </div>
 
-      {/* 右侧邮件列表或邮件详情 */}
-      {/* refactor: 始终渲染 MailList，并通过 selectedEmail prop 控制其内部显示逻辑 */}
       <div className="home-inbox">
         <MailList
           isAddressCreated={!!address}
@@ -630,23 +592,21 @@ export function Home() {
           isFetching={isFetching}
           onDelete={handleDeleteEmails}
           isDeleting={deleteMutation.isPending}
-          onRefresh={handleRefresh} // feat: 传递新的刷新函数
+          onRefresh={handleRefresh}
           selectedIds={selectedIds}
           setSelectedIds={setSelectedIds}
-          onSelectEmail={handleSelectEmail} // 传递选择邮件的函数
-          // feat: 传递新状态和回调函数
+          onSelectEmail={handleSelectEmail}
           showViewPasswordButton={hasReceivedEmail}
           onShowPassword={() => {
             if (mailboxToken) {
               showPasswordToast(mailboxToken);
             }
           }}
-          // feat: 传递当前选中的邮件和关闭详情页的回调
           selectedEmail={selectedEmail}
           onCloseDetail={handleCloseDetail}
-          onExpand={handleExpandEmail} // feat: 传递展开邮件的回调
+          onExpand={handleExpandEmail}
           canSendEmails={canSendEmails}
-          onOpenSender={() => setShowSenderModal(true)} // 打开发件弹窗
+          onOpenSender={() => setShowSenderModal(true)}
         />
       </div>
       <div className="home-statistics">

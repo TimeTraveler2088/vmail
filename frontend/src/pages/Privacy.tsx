@@ -5,14 +5,14 @@ export function Privacy() {
   const zh = i18n.language.startsWith("zh");
 
   return (
-    <div className="space-y-4 text-sm leading-relaxed text-zinc-300">
+    <div className="space-y-4 text-sm leading-relaxed text-[#526780]">
       <p>
         {zh
           ? "AIArk（aiark.cc）高度重视用户隐私保护。本隐私政策说明你在使用 AIArk 临时邮箱（mail.aiark.cc）及相关 API 服务时，我们如何收集、存储与清理数据。"
           : "At AIArk (aiark.cc), we value your privacy. This Privacy Policy explains how data is collected, stored, and deleted when you use AIArk Temp Mail (mail.aiark.cc) and its API services."}
       </p>
 
-      <h3 className="pt-2 text-lg font-bold text-white">
+      <h3 className="pt-2 text-lg font-bold text-[#0c1d36]">
         {zh ? "1. 信息收集" : "1. Collection of Information"}
       </h3>
       <p>
@@ -21,7 +21,7 @@ export function Privacy() {
           : "Anonymous web usage requires no personal information; we only retain the temporary mailbox address and session token during the active session. If you choose to sign in via GitHub or Google for API keys, we only store minimal account details (name and email) needed for authentication and quota management."}
       </p>
 
-      <h3 className="pt-2 text-lg font-bold text-white">
+      <h3 className="pt-2 text-lg font-bold text-[#0c1d36]">
         {zh ? "2. 邮件存储" : "2. Storage of Emails"}
       </h3>
       <p>
@@ -30,7 +30,7 @@ export function Privacy() {
           : "Emails received through our service are temporarily stored on our servers solely for retrieval via the web inbox or your authorized API keys during the active period."}
       </p>
 
-      <h3 className="pt-2 text-lg font-bold text-white">
+      <h3 className="pt-2 text-lg font-bold text-[#0c1d36]">
         {zh ? "3. 邮件删除与自动销毁" : "3. Deletion of Emails"}
       </h3>
       <p>
@@ -39,7 +39,7 @@ export function Privacy() {
           : "Temporary mailboxes and messages expire after 24 hours by default. Once expired or manually deleted, all email content and associated data are permanently removed and cannot be recovered."}
       </p>
 
-      <h3 className="pt-2 text-lg font-bold text-white">
+      <h3 className="pt-2 text-lg font-bold text-[#0c1d36]">
         {zh ? "4. 数据安全与防滥用" : "4. Data Security & Abuse Prevention"}
       </h3>
       <p>
@@ -48,7 +48,7 @@ export function Privacy() {
           : "We never sell or rent your data to third parties. To prevent automated abuse, we apply necessary security protections along with rate limiting and captcha verification where enabled."}
       </p>
 
-      <p className="border-t border-zinc-700/80 pt-3 text-xs text-zinc-400">
+      <p className="border-t border-[#132b4c]/10 pt-3 text-xs text-[#7288a2]">
         {zh ? "最后更新：2027-01-01" : "Last updated: 2027-01-01"}
       </p>
     </div>

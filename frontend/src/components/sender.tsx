@@ -94,7 +94,7 @@ export default function SenderModal({
       toast.success(t("Message sent"), {
         style: {
           borderRadius: "8px",
-          background: "#383838",
+          background: "#132b4c",
           color: "#ffffff",
         },
       });
@@ -104,7 +104,7 @@ export default function SenderModal({
         {
           style: {
             borderRadius: "8px",
-            background: "#383838",
+            background: "#132b4c",
             color: "#ffffff",
           },
         },
@@ -122,7 +122,7 @@ export default function SenderModal({
         <Modal
           showModal={!loginOpen}
           setShowModal={setShowSenderModal}
-          theme="dark"
+          theme="light"
         >
           <section
             className="sender-dialog sender-login"
@@ -159,7 +159,7 @@ export default function SenderModal({
     <Modal
       showModal={showSenderModal}
       setShowModal={setShowSenderModal}
-      theme="dark"
+      theme="light"
     >
       <section
         className="sender-dialog"

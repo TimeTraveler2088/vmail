@@ -5,14 +5,14 @@ export function Terms() {
   const zh = i18n.language.startsWith("zh");
 
   return (
-    <div className="space-y-4 text-sm leading-relaxed text-zinc-300">
+    <div className="space-y-4 text-sm leading-relaxed text-[#526780]">
       <p>
         {zh
           ? "欢迎使用 AIArk 临时邮箱（mail.aiark.cc）！本服务条款规范你对本网站及相关 API 服务的访问与使用。访问或使用本服务即表示你同意遵守以下条款；如不同意，请勿使用本服务。"
           : 'Welcome to AIArk Temp Mail (mail.aiark.cc)! These Terms of Service ("Terms") govern your access to and use of our website and API services. By using our services, you agree to these Terms.'}
       </p>
 
-      <h3 className="pt-2 text-lg font-bold text-white">
+      <h3 className="pt-2 text-lg font-bold text-[#0c1d36]">
         {zh ? "1. 服务说明" : "1. Description of Service"}
       </h3>
       <p>
@@ -21,7 +21,7 @@ export function Terms() {
           : "AIArk Temp Mail provides disposable email reception and a developer RESTful API with multiple domain options. It is intended for verification codes and short-term testing only—do not use it for critical, permanent, or sensitive communications."}
       </p>
 
-      <h3 className="pt-2 text-lg font-bold text-white">
+      <h3 className="pt-2 text-lg font-bold text-[#0c1d36]">
         {zh ? "2. 使用规范与限制" : "2. Usage Restrictions"}
       </h3>
       <p>
@@ -35,7 +35,7 @@ export function Terms() {
           : "2.2 Copyright: All rights to the AIArk brand and site content belong to AIArk (aiark.cc). Unauthorized impersonation or commercial misappropriation is prohibited."}
       </p>
 
-      <h3 className="pt-2 text-lg font-bold text-white">
+      <h3 className="pt-2 text-lg font-bold text-[#0c1d36]">
         {zh ? "3. 免责声明与条款变更" : "3. Disclaimer & Changes"}
       </h3>
       <p>
@@ -44,7 +44,7 @@ export function Terms() {
           : 'This service is provided "as is" free of charge. We are not liable for email delivery failures, delays, or data loss caused by automatic expiration, and we reserve the right to update features, available domains, quotas, or these Terms at any time.'}
       </p>
 
-      <p className="border-t border-zinc-700/80 pt-3 text-xs text-zinc-400">
+      <p className="border-t border-[#132b4c]/10 pt-3 text-xs text-[#7288a2]">
         {zh ? "最后更新：2027-01-01" : "Last updated: 2027-01-01"}
       </p>
     </div>
