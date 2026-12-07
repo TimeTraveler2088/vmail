@@ -12,14 +12,145 @@ import { LoginDialog, useAccount } from "../components/Account";
 import { Icon } from "./Icon";
 import "./dashboard.css";
 
-const aiGradientStyle = {
+const arkGradientDark = {
   fontStyle: "normal" as const,
-  backgroundImage: "linear-gradient(135deg, #A3F07A 0%, #34D399 100%)",
+  backgroundImage:
+    "linear-gradient(110deg, #b9e5a7 0%, #96d28e 42%, #34d399 100%)",
   WebkitBackgroundClip: "text",
   backgroundClip: "text",
   color: "transparent",
   WebkitTextFillColor: "transparent",
 };
+
+const arkGradientLight = {
+  fontStyle: "normal" as const,
+  backgroundImage: "linear-gradient(110deg, #2d8a5b 0%, #197568 100%)",
+  WebkitBackgroundClip: "text",
+  backgroundClip: "text",
+  color: "transparent",
+  WebkitTextFillColor: "transparent",
+};
+
+function DashAiArkMailLogo({
+  idPrefix,
+  size = 40,
+}: {
+  idPrefix: string;
+  size?: number;
+}) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 100 100"
+      fill="none"
+      aria-hidden="true"
+      style={{ display: "block" }}
+    >
+      <defs>
+        <linearGradient
+          id={`${idPrefix}_main`}
+          x1="16"
+          y1="8"
+          x2="84"
+          y2="88"
+          gradientUnits="userSpaceOnUse"
+        >
+          <stop offset="0%" stopColor="#b9e5a7" />
+          <stop offset="45%" stopColor="#96d28e" />
+          <stop offset="100%" stopColor="#34d399" />
+        </linearGradient>
+        <linearGradient
+          id={`${idPrefix}_spark`}
+          x1="36"
+          y1="42"
+          x2="60"
+          y2="70"
+          gradientUnits="userSpaceOnUse"
+        >
+          <stop offset="0%" stopColor="#f0fde8" />
+          <stop offset="55%" stopColor="#b9e5a7" />
+          <stop offset="100%" stopColor="#34d399" />
+        </linearGradient>
+      </defs>
+
+      <g transform="rotate(-26 48 52)">
+        <path
+          d="M 8 52 A 40 16 0 0 1 88 52"
+          stroke="#34d399"
+          strokeWidth="2.2"
+          strokeLinecap="round"
+          opacity="0.55"
+        />
+        <path
+          d="M 15 52 A 33 12 0 0 1 81 52"
+          stroke="#96d28e"
+          strokeWidth="1.6"
+          strokeDasharray="3 4"
+          opacity="0.5"
+        />
+      </g>
+
+      <path
+        d="M48 8 L81 86 L67 86 L48 39 L29 86 L15 86 Z"
+        fill={`url(#${idPrefix}_main)`}
+      />
+      <path
+        d="M48 8 L81 86 L73.5 86 L48 24 Z"
+        fill="#0c3b27"
+        opacity="0.34"
+      />
+
+      <path
+        d="M48 42 Q49.5 54.5 61 56 Q49.5 57.5 48 70 Q46.5 57.5 35 56 Q46.5 54.5 48 42 Z"
+        fill={`url(#${idPrefix}_spark)`}
+      />
+      <path
+        d="M73 28 Q73.8 33.2 79 34 Q73.8 34.8 73 40 Q72.2 34.8 67 34 Q72.2 33.2 73 28 Z"
+        fill="#b9e5a7"
+        opacity="0.92"
+      />
+
+      <g transform="rotate(-26 48 52)">
+        <path
+          d="M 88 52 A 40 16 0 0 1 8 52"
+          stroke={`url(#${idPrefix}_main)`}
+          strokeWidth="2.8"
+          strokeLinecap="round"
+        />
+      </g>
+      <circle cx="11" cy="64" r="3.6" fill="#34d399" />
+      <circle cx="82" cy="30" r="3.8" fill="#b9e5a7" />
+
+      <circle
+        cx="76"
+        cy="76"
+        r="20"
+        fill="#09120f"
+        stroke={`url(#${idPrefix}_main)`}
+        strokeWidth="2.8"
+      />
+      <rect
+        x="65"
+        y="68.5"
+        width="22"
+        height="15"
+        rx="3"
+        fill={`url(#${idPrefix}_main)`}
+        fillOpacity="0.18"
+        stroke="#edf6ef"
+        strokeWidth="2.3"
+      />
+      <path
+        d="M66.2 70.6 L76 77.6 L85.8 70.6"
+        stroke="#b9e5a7"
+        strokeWidth="2.3"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
 
 export function DashboardLayout() {
   const { data: account, isLoading, error } = useAccount(),
@@ -37,6 +168,9 @@ export function DashboardLayout() {
       return "dark";
     }
   });
+  const arkGradientStyle =
+    theme === "light" ? arkGradientLight : arkGradientDark;
+
   const toggleTheme = () => {
     const next = theme === "dark" ? "light" : "dark";
     setTheme(next);
@@ -118,10 +252,10 @@ export function DashboardLayout() {
       <div className="dashboard-app dashboard-gate" data-theme={theme}>
         <Link className="dash-brand" to="/">
           <span className="brand-mark">
-            <Icon name="mail" />
+            <DashAiArkMailLogo idPrefix="dash_gate" size={40} />
           </span>
           <span>
-            <em style={aiGradientStyle}>AI</em>Ark
+            AI<em style={arkGradientStyle}>Ark</em>
           </span>
         </Link>
         <h1>{zh ? "登录控制台" : "Sign in to your dashboard"}</h1>
@@ -153,10 +287,10 @@ export function DashboardLayout() {
       <aside className={"dash-sidebar " + (open ? "is-open" : "")}>
         <Link to="/dashboard" className="dash-brand">
           <span className="brand-mark">
-            <Icon name="mail" />
+            <DashAiArkMailLogo idPrefix="dash_side" size={40} />
           </span>
           <span>
-            <em style={aiGradientStyle}>AI</em>Ark
+            AI<em style={arkGradientStyle}>Ark</em>
           </span>
         </Link>
         <button
