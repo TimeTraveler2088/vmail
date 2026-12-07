@@ -22,14 +22,13 @@
   transition:
     background 0.16s,
     color 0.16s,
-    border-color 0.16s,
-    box-shadow 0.16s;
+    border-color 0.16s;
 }
 .dashboard-app button:focus-visible,
 .dashboard-app a:focus-visible,
 .dashboard-app input:focus-visible,
 .dashboard-app select:focus-visible {
-  outline: 2px solid #34d399;
+  outline: 2px solid #379687;
   outline-offset: 3px;
 }
 .dash-sidebar {
@@ -55,15 +54,14 @@
   padding: 0 12px;
 }
 .brand-mark {
-  width: 40px;
-  height: 40px;
+  width: 37px;
+  height: 37px;
   display: grid;
   place-items: center;
-  background: transparent;
-  border-radius: 0;
-  box-shadow: none;
-  flex-shrink: 0;
-  filter: drop-shadow(0 0 12px rgba(120, 232, 142, 0.28));
+  background: #227c69;
+  color: white;
+  border-radius: 12px;
+  box-shadow: 0 3px 6px #1a6f6812;
 }
 .brand-caption {
   display: block;
@@ -209,11 +207,10 @@
   background: white;
 }
 .service-status i {
-  width: 6px;
-  height: 6px;
+  width: 5px;
+  height: 5px;
   border-radius: 50%;
-  background: #34d399;
-  box-shadow: 0 0 8px rgba(52, 211, 153, 0.55);
+  background: #60a681;
 }
 .dash-content {
   padding: 42px;
@@ -247,9 +244,9 @@
   justify-content: center;
   gap: 8px;
   padding: 9px 17px;
-  border-radius: 10px;
+  border-radius: 8px;
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 550;
   white-space: nowrap;
 }
 .dash-primary {
@@ -273,7 +270,7 @@
 .dash-panel {
   background: #fff;
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: 13px;
   padding: 24px;
   box-shadow: 0 2px 3px #23392a02;
   min-width: 0;
@@ -660,15 +657,15 @@
   filter: brightness(0.96);
 }
 .dashboard-legacy dialog {
-  color: #edf6ef !important;
-  background: #0e1b13 !important;
+  color: white !important;
+  background: #18181b !important;
 }
 .dashboard-legacy dialog [class*="text-zinc-"] {
-  color: #96a99b;
+  color: #aaa;
 }
 .dashboard-legacy dialog button {
-  background: #101e17 !important;
-  color: #edf6ef;
+  background: #27272a !important;
+  color: white;
 }
 .keys-page > section {
   padding: 28px;
@@ -756,9 +753,9 @@
     display: block;
     position: fixed;
     inset: 0;
-    background: rgba(2, 8, 5, 0.72);
+    background: #152d2444;
     z-index: 35;
-    backdrop-filter: blur(4px);
+    backdrop-filter: blur(2px);
   }
   .service-status {
     display: none;
@@ -884,233 +881,191 @@
 .chart-bar {
   flex-shrink: 1;
 }
-
-/* Dark workspace: synchronized with aiark.cc main site palette */
+/* Dark workspace is the default; the light palette remains available. */
 .dashboard-app[data-theme="dark"] {
-  --ink: #edf6ef;
-  --muted: #96a99b;
-  --line: rgba(174, 219, 185, 0.12);
-  --accent: #34d399;
-  --wash: rgba(163, 240, 122, 0.08);
-  background:
-    radial-gradient(ellipse at 18% 0%, rgba(57, 115, 75, 0.14), transparent 36%),
-    radial-gradient(ellipse at 92% 30%, rgba(27, 117, 85, 0.09), transparent 34%),
-    linear-gradient(180deg, #09120f 0%, #0a1510 50%, #08110d 100%);
+  --ink: #dce5df;
+  --muted: #99aaa2;
+  --line: #343c38;
+  --accent: #8dcdb1;
+  --wash: #263e32;
+  background: #1d2120;
   color: var(--ink);
   color-scheme: dark;
 }
 [data-theme="dark"] .dash-sidebar {
-  background: rgba(8, 17, 13, 0.94);
-  border-right-color: rgba(174, 219, 185, 0.1);
+  background: #191e1c;
 }
 [data-theme="dark"] .dash-topbar {
-  background: rgba(8, 17, 13, 0.78);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border-bottom-color: rgba(174, 219, 185, 0.09);
+  background: #1d2320;
 }
 [data-theme="dark"] .dash-brand,
 [data-theme="dark"] h1 {
-  color: #edf6ef;
+  color: #e2ede6;
 }
 [data-theme="dark"] .brand-caption {
-  color: #718579;
-}
-[data-theme="dark"] .nav-label {
-  color: #718579;
+  color: #7d998a;
 }
 [data-theme="dark"] .dash-link {
-  color: #96a99b;
+  color: #98aaa0;
 }
 [data-theme="dark"] .dash-link:hover {
-  background: rgba(174, 219, 185, 0.06);
-  color: #edf6ef;
+  background: #262f29;
+  color: #dae8de;
 }
 [data-theme="dark"] .dash-link.active {
-  background: rgba(163, 240, 122, 0.1);
-  color: #b9e5a7;
+  background: #293e32;
+  color: #a5d8b8;
 }
 [data-theme="dark"] .nav-hint {
-  border-color: rgba(174, 219, 185, 0.22);
-  color: #91bd86;
+  border-color: #47664f;
 }
 [data-theme="dark"] .sidebar-profile {
-  border-color: rgba(174, 219, 185, 0.1);
-}
-[data-theme="dark"] .sidebar-profile small {
-  color: #718579;
+  border-color: #343e35;
 }
 [data-theme="dark"] .dash-avatar {
-  background: rgba(52, 211, 153, 0.16);
-  border-color: rgba(174, 219, 185, 0.22);
-  color: #b5f4c0;
-}
-[data-theme="dark"] .dash-breadcrumb {
-  color: #718579;
+  background: #344a3b;
+  border-color: #242c26;
+  color: #b8d9bb;
 }
 [data-theme="dark"] .dash-breadcrumb strong {
-  color: #dcece0;
+  color: #bbccbf;
 }
 [data-theme="dark"] .dash-icon-button {
-  color: #96a99b;
+  color: #a0b3a5;
 }
 [data-theme="dark"] .dash-icon-button:hover {
-  background: rgba(174, 219, 185, 0.08);
-  color: #edf6ef;
+  background: #303c33;
 }
 [data-theme="dark"] .service-status {
-  background: rgba(16, 30, 23, 0.78);
-  border-color: rgba(174, 219, 185, 0.16);
-  color: #c1d8c6;
+  background: #252d27;
+  color: #aec2b3;
 }
 [data-theme="dark"] .dash-panel {
-  background: rgba(16, 30, 23, 0.78);
-  border-color: rgba(174, 219, 185, 0.13);
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.28);
+  background: #242b27;
+  box-shadow: 0 4px 20px #00000008;
 }
 [data-theme="dark"] .dash-panel h2 {
-  color: #edf6ef;
+  color: #d2dfd5;
 }
 [data-theme="dark"] .page-description {
-  color: #96a99b;
+  color: #97aaa0;
 }
 [data-theme="dark"] .dash-primary {
-  background: linear-gradient(115deg, #a9df98, #5bd3a0);
-  border-color: transparent;
-  color: #07120b;
-  font-weight: 700;
-  box-shadow:
-    0 8px 24px rgba(90, 220, 139, 0.18),
-    inset 0 1px rgba(255, 255, 255, 0.42);
+  background: #a4d0b2;
+  border-color: #a4d0b2;
+  color: #1f3c2c;
 }
 [data-theme="dark"] .dash-primary:hover {
-  box-shadow: 0 12px 32px rgba(90, 220, 139, 0.28);
+  background: #bbdfc5;
 }
 [data-theme="dark"] .dash-secondary {
-  background: rgba(255, 255, 255, 0.025);
-  border-color: rgba(174, 219, 185, 0.22);
-  color: #dcece0;
-}
-[data-theme="dark"] .dash-secondary:hover {
-  border-color: rgba(145, 189, 134, 0.42);
-  background: rgba(145, 189, 134, 0.06);
+  background: #29332c;
+  border-color: #435146;
+  color: #bdd1c1;
 }
 [data-theme="dark"] .metric-top {
-  color: #96a99b;
+  color: #a1b3a7;
 }
 [data-theme="dark"] .metric-icon {
-  background: rgba(163, 240, 122, 0.08);
-  border: 1px solid rgba(163, 240, 122, 0.16);
-  color: #91bd86;
+  background: #303c32;
+  color: #a3bca7;
 }
 [data-theme="dark"] .metric-value {
-  color: #edf6ef;
+  color: #e0eae0;
 }
 [data-theme="dark"] .metric-note {
-  color: #718579;
+  color: #8fa296;
 }
 [data-theme="dark"] .chart-bar {
-  background: rgba(145, 189, 134, 0.32);
+  background: #446450;
 }
 [data-theme="dark"] .chart-column:last-child .chart-bar {
-  background: linear-gradient(180deg, #b9e5a7, #34d399);
+  background: #96c5a4;
 }
 [data-theme="dark"] .chart-value {
-  color: #96a99b;
+  color: #a4bcab;
 }
 [data-theme="dark"] .dash-table th {
-  background: rgba(8, 17, 13, 0.55);
-  color: #96a99b;
+  background: #202722;
+  color: #96aa9d;
 }
 [data-theme="dark"] .dash-table td {
-  color: #c6d7cb;
-  border-color: rgba(174, 219, 185, 0.09);
+  color: #b4c6b9;
+  border-color: #343e35;
 }
 [data-theme="dark"] .dash-table a,
 [data-theme="dark"] .text-action {
-  color: #91bd86;
-}
-[data-theme="dark"] .dash-table a:hover,
-[data-theme="dark"] .text-action:hover {
-  color: #b9e5a7;
+  color: #a5d2b4;
 }
 [data-theme="dark"] .status-badge {
-  background: rgba(52, 211, 153, 0.14);
-  color: #b5f4c0;
+  background: #314838;
+  color: #b0cfb7;
 }
 [data-theme="dark"] .status-badge.expired {
-  background: rgba(150, 169, 155, 0.12);
-  color: #96a99b;
+  background: #353935;
+  color: #a5aca4;
 }
 [data-theme="dark"] .empty-state h3 {
-  color: #dcece0;
-}
-[data-theme="dark"] .quick-links svg {
-  color: #34d399;
-}
-[data-theme="dark"] .quick-links small,
-[data-theme="dark"] .message-preview,
-[data-theme="dark"] .dash-footer {
-  color: #718579;
+  color: #b7cbbd;
 }
 [data-theme="dark"] .account-fields div {
-  border-color: rgba(174, 219, 185, 0.1);
+  border-color: #364037;
 }
 [data-theme="dark"] .dash-select,
 [data-theme="dark"] .dash-input {
-  background: #09120f;
-  color: #edf6ef;
-  border-color: rgba(174, 219, 185, 0.18);
+  background: #252e27;
+  color: #c6d8ca;
+  border-color: #445247;
 }
 [data-theme="dark"] .mail-body {
-  color: #c6d7cb;
+  color: #c2d2c5;
 }
 [data-theme="dark"] .dash-error {
-  color: #ff8f8f;
+  color: #f2a8a0;
 }
 [data-theme="dark"] .dashboard-legacy {
-  color: #c6d7cb;
+  color: #bfcec3;
 }
 [data-theme="dark"] .dashboard-legacy section,
 [data-theme="dark"] .dashboard-legacy [class*="bg-gradient-"] {
-  background: rgba(16, 30, 23, 0.78);
+  background: #242b27;
 }
 [data-theme="dark"] .dashboard-legacy [class*="text-white"] {
-  color: #edf6ef;
+  color: #deebe1;
 }
 [data-theme="dark"] .dashboard-legacy [class*="text-zinc-"] {
-  color: #96a99b;
+  color: #a1b3a6;
 }
 [data-theme="dark"] .dashboard-legacy [class*="text-cyan-"] {
-  color: #91bd86;
+  color: #aed8bb;
 }
 [data-theme="dark"] .dashboard-legacy [class*="bg-zinc-"],
 [data-theme="dark"] .dashboard-legacy [class*="bg-black"],
 [data-theme="dark"] .dashboard-legacy [class*="bg-cyan-950"],
 [data-theme="dark"] .dashboard-legacy [class*="bg-emerald-950"] {
-  background: #0c1712;
+  background: #1e2720;
 }
 [data-theme="dark"] .dashboard-legacy [class*="border-zinc-"],
 [data-theme="dark"] .dashboard-legacy [class*="border-white"],
 [data-theme="dark"] .dashboard-legacy [class*="border-cyan-"] {
-  border-color: rgba(174, 219, 185, 0.16);
+  border-color: #405044;
 }
 [data-theme="dark"] .dashboard-legacy [class*="bg-cyan-400"] {
-  background: linear-gradient(115deg, #a9df98, #5bd3a0);
-  color: #07120b;
+  background: #a4d0b2;
+  color: #203d2d;
 }
 [data-theme="dark"] .dashboard-legacy input {
-  color: #edf6ef;
+  color: #d1e1d5;
 }
 [data-theme="dark"] .keys-page section > div:first-child > span {
-  background: rgba(163, 240, 122, 0.1);
+  background: #2e4031;
 }
 [data-theme="dark"] .dashboard-legacy [class*="text-red-"],
 [data-theme="dark"] .dashboard-legacy [role="alert"] {
-  color: #ff8f8f;
+  color: #efaaa3;
 }
 [data-theme="dark"] .dashboard-legacy [class*="text-amber-"] {
-  color: #e4c77b;
+  color: #d9be86;
 }
 [data-theme="dark"] .provider-row .invert {
   filter: none;
