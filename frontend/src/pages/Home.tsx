@@ -40,9 +40,8 @@ import { CountdownTimer } from "../components/CountdownTimer.tsx";
 // feat: 导入发件弹窗
 import { useSenderModal } from "../components/sender.tsx";
 
-const arkGradientStyle = {
-  backgroundImage:
-    "linear-gradient(110deg, #b9e5a7 0%, #96d28e 42%, #34d399 100%)",
+const aiGradientStyle = {
+  backgroundImage: "linear-gradient(135deg, #A3F07A 0%, #34D399 100%)",
   WebkitBackgroundClip: "text",
   backgroundClip: "text",
   color: "transparent",
@@ -175,16 +174,16 @@ export function Home() {
       toast(
         (toastInstance) => (
           // 优化：为弹窗添加独立的标题栏和关闭按钮，并调整整体样式
-          <div className="w-full max-w-lg p-4 bg-[#0e1b13] text-[#edf6ef] rounded-xl shadow-2xl border border-[#aedbb9]/20">
+          <div className="w-full max-w-lg p-4 bg-slate-800 text-white rounded-lg shadow-lg border border-slate-700">
             {/* 标题栏：包含图标、标题和关闭按钮 */}
-            <div className="flex items-center justify-between pb-2 mb-3 border-b border-[#aedbb9]/15">
+            <div className="flex items-center justify-between pb-2 mb-3 border-b border-slate-700">
               <div className="flex items-center gap-2">
-                <PasswordIcon className="h-6 w-6 text-[#34d399]" />
+                <PasswordIcon className="h-6 w-6 text-cyan-400" />
                 <h3 className="text-lg font-semibold">{t("View password")}</h3>
               </div>
               <button
                 onClick={() => toast.dismiss(toastInstance.id)}
-                className="p-1 rounded-full text-[#96a99b] hover:bg-[#101e17] hover:text-[#edf6ef] focus:outline-none focus:ring-2 focus:ring-[#34d399]"
+                className="p-1 rounded-full text-gray-400 hover:bg-slate-700 hover:text-white focus:outline-none focus:ring-2 focus:ring-cyan-500"
                 aria-label="Close"
               >
                 <Close className="h-5 w-5" />
@@ -193,16 +192,16 @@ export function Home() {
 
             {/* 内容区域 */}
             <div>
-              <p className="text-sm text-[#c7d9cb]">
+              <p className="text-sm text-gray-300">
                 {t("Save your password and continue using this email in 1 day")}
               </p>
-              <div className="mt-2 flex items-center text-sm bg-[#101e17] border border-[#aedbb9]/15 px-3 py-1.5 rounded-lg">
-                <span className="flex-1 font-mono break-all text-[#edf6ef]">
+              <div className="mt-2 flex items-center text-sm bg-slate-700 px-2 py-1 rounded">
+                <span className="flex-1 font-mono break-all text-gray-100">
                   {password}
                 </span>
                 <CopyButton text={password} className="p-1" />
               </div>
-              <p className="mt-3 text-xs text-[#b9e5a7]">
+              <p className="mt-3 text-xs text-yellow-400">
                 {t(
                   "Remember your password, otherwise your email will expire and cannot be retrieved",
                 )}
@@ -441,26 +440,26 @@ export function Home() {
           setShowModal={setShowPromoModal}
           title={zh ? "AIArk · AI商店" : "AIArk · AI Store"}
         >
-          <div className="space-y-4 text-[#edf6ef]">
+          <div className="space-y-4 text-gray-200">
             <div className="text-center">
-              <p className="text-base font-semibold text-[#b9e5a7] mb-1">
+              <p className="text-base font-semibold text-cyan-400 mb-1">
                 {promoText}
               </p>
-              <p className="text-xs text-[#96a99b]">
+              <p className="text-xs text-gray-400">
                 {zh
                   ? "一站式 AI 账号、API 密钥与订阅充值服务"
                   : "One-stop service for AI accounts, API keys, and subscription top-ups"}
               </p>
             </div>
 
-            <div className="bg-[#101e17] border border-[#aedbb9]/15 rounded-xl p-3.5 space-y-2">
-              <h3 className="text-xs font-semibold text-[#edf6ef] flex items-center gap-1.5">
-                <span className="text-[#b9e5a7]">✨</span>{" "}
+            <div className="bg-slate-700/50 rounded-lg p-3 space-y-2">
+              <h3 className="text-xs font-semibold text-white flex items-center gap-1.5">
+                <span className="text-cyan-400">✨</span>{" "}
                 {zh ? "主营服务" : "Featured Services"}
               </h3>
-              <ul className="space-y-1.5 text-xs text-[#c6d7cb]">
+              <ul className="space-y-1.5 text-xs">
                 <li className="flex items-start gap-1.5">
-                  <span className="text-[#34d399] mt-0.5">✓</span>
+                  <span className="text-green-400 mt-0.5">✓</span>
                   <span>
                     {zh
                       ? "支持 Muse、ChatGPT、Gemini、Claude Code、Codex"
@@ -468,7 +467,7 @@ export function Home() {
                   </span>
                 </li>
                 <li className="flex items-start gap-1.5">
-                  <span className="text-[#34d399] mt-0.5">✓</span>
+                  <span className="text-green-400 mt-0.5">✓</span>
                   <span>
                     {zh
                       ? "提供成品账号、API 额度及订阅代充"
@@ -476,7 +475,7 @@ export function Home() {
                   </span>
                 </li>
                 <li className="flex items-start gap-1.5">
-                  <span className="text-[#34d399] mt-0.5">✓</span>
+                  <span className="text-green-400 mt-0.5">✓</span>
                   <span>
                     {zh
                       ? "稳定交付，即买即用"
@@ -492,12 +491,7 @@ export function Home() {
                 href="https://aiark.cc"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="block w-full text-center rounded-xl px-5 py-3 font-bold text-[#07120b] transition-all duration-200 hover:scale-[1.01]"
-                style={{
-                  background: "linear-gradient(115deg, #a9df98, #5bd3a0)",
-                  boxShadow:
-                    "0 8px 28px rgba(90, 220, 139, 0.22), inset 0 1px rgba(255, 255, 255, 0.45)",
-                }}
+                className="block w-full text-center rounded-lg bg-gradient-to-r from-cyan-500 to-blue-600 px-5 py-3 font-bold text-white shadow-lg shadow-cyan-500/50 hover:shadow-cyan-500/70 hover:scale-[1.02] transition-all duration-200"
               >
                 {zh ? "前往 AIArk · AI商店查看" : "Visit AI Store"}
               </a>
@@ -505,48 +499,48 @@ export function Home() {
           </div>
         </InfoModal>
       )}
-      <div className="home-sidebar flex flex-col text-[#edf6ef] items-start gap-2">
+      <div className="home-sidebar flex flex-col text-white items-start gap-2">
         {/* 左侧信息面板 */}
-        <div className="w-full mb-4 md:max-w-[350px] shrink-0 group group-hover:before:duration-500 group-hover:after:duration-500 after:duration-500 hover:border-[#34d399]/50 hover:before:[box-shadow:_20px_20px_20px_30px_#34d399] duration-500 before:duration-500 hover:duration-500 hover:after:-right-8 hover:before:right-12 hover:before:-bottom-8 hover:before:blur origin-left hover:decoration-2 relative bg-[#101e17] border text-left p-4 rounded-xl overflow-hidden border-[#aedbb9]/15 before:absolute before:w-12 before:h-12 before:content[''] before:right-1 before:top-1 before:z-10 before:bg-[#1f6e52] before:rounded-full before:blur-lg after:absolute after:z-10 after:w-20 after:h-20 after:content[''] after:bg-[#b9e5a7]/70 after:right-8 after:top-3 after:rounded-full after:blur-lg">
-          <h1 className="text-[#edf6ef] text-xl font-bold mb-3 duration-500">
-            AI<span style={arkGradientStyle}>Ark</span>{" "}
+        <div className="w-full mb-4 md:max-w-[350px] shrink-0 group group-hover:before:duration-500 group-hover:after:duration-500 after:duration-500 hover:border-cyan-600 hover:before:[box-shadow:_20px_20px_20px_30px_#438461] duration-500 before:duration-500 hover:duration-500 hover:after:-right-8 hover:before:right-12 hover:before:-bottom-8 hover:before:blur origin-left hover:decoration-2 relative bg-neutral-800 border text-left p-4 rounded-lg overflow-hidden border-cyan-50/20 before:absolute before:w-12 before:h-12 before:content[''] before:right-1 before:top-1 before:z-10 before:bg-emerald-700 before:rounded-full before:blur-lg  after:absolute after:z-10 after:w-20 after:h-20 after:content['']  after:bg-lime-200 after:right-8 after:top-3 after:rounded-full after:blur-lg">
+          <h1 className="text-gray-50 text-xl font-bold mb-3 group-hover:text-cyan-500 duration-500">
+            <span style={aiGradientStyle}>AI</span>Ark{" "}
             {zh ? "临时邮箱" : "Temp Mail"}
           </h1>
           {config.showAff && (
             <button
               type="button"
               onClick={() => setShowPromoModal(true)}
-              className="mb-6 text-left text-sm text-[#91bd86] hover:text-[#b9e5a7] transition-colors underline underline-offset-4 decoration-[#91bd86]/60"
+              className="mb-6 text-left text-sm text-cyan-400 hover:text-cyan-300 transition-colors underline underline-offset-4 decoration-cyan-500/60"
             >
               {promoText}
             </button>
           )}
-          <div className="flex flex-col gap-4 text-sm text-[#dcece0]">
+          <div className="flex flex-col gap-4 text-sm text-gray-200">
             <a
               href="https://aiark.cc"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center after:content-['↗'] gap-1.5 hover:text-[#b9e5a7] transition-colors cursor-pointer"
+              className="flex items-center after:content-['↗'] gap-1.5 hover:text-cyan-400 transition-colors cursor-pointer"
             >
-              <GlobeAltIcon className="size-5 text-[#34d399] shrink-0" />
+              <GlobeAltIcon className="size-5 text-blue-400 shrink-0" />
               {zh
                 ? "AIArk 官网：https://aiark.cc"
                 : "AIArk Website: https://aiark.cc"}
             </a>
             <div className="flex items-center gap-1.5">
-              <ShieldCheck className="size-5 text-[#34d399] shrink-0" />
+              <ShieldCheck className="size-5 text-blue-400 shrink-0" />
               {zh
                 ? "免注册使用，保护隐私"
                 : "No registration required, privacy protected"}
             </div>
             <div className="flex items-center gap-1.5">
-              <ServerIcon className="size-5 text-[#34d399] shrink-0" />
+              <ServerIcon className="size-5 text-blue-400 shrink-0" />
               {zh
                 ? "邮件24小时自动销毁"
                 : "Emails are automatically destroyed after 24 hours"}
             </div>
             <div className="flex items-center gap-1.5">
-              <GlobeAltIcon className="size-5 text-[#34d399] shrink-0" />
+              <GlobeAltIcon className="size-5 text-blue-400 shrink-0" />
               {zh
                 ? "多个邮箱后缀，自由切换"
                 : "Multiple email domains, free to switch"}
@@ -557,10 +551,10 @@ export function Home() {
         {/* 根据是否存在邮箱地址显示不同内容 */}
         {address ? (
           <div className="w-full md:max-w-[350px] mb-4">
-            <div className="mb-4 font-semibold text-sm text-[#edf6ef]">
+            <div className="mb-4 font-semibold text-sm">
               {t("Email address")}
             </div>
-            <div className="flex items-center text-[#edf6ef] bg-[#101e17] border border-[#aedbb9]/15 backdrop-blur-xl shadow-inner px-4 py-4 rounded-xl w-full">
+            <div className="flex items-center text-zinc-100 bg-white/10 backdrop-blur-xl shadow-inner px-4 py-4 rounded-md w-full">
               <span className="truncate">{address}</span>
               <CopyButton text={address} className="p-1 rounded-md ml-auto" />
             </div>
@@ -573,7 +567,7 @@ export function Home() {
             )}
             <button
               onClick={handleStopAddress}
-              className="py-2.5 rounded-xl w-full bg-cyan-600 hover:opacity-95 disabled:cursor-not-allowed disabled:bg-zinc-600"
+              className="py-2.5 rounded-md w-full bg-cyan-600 hover:opacity-90 disabled:cursor-not-allowed disabled:bg-zinc-500"
             >
               {t("Stop")}
             </button>
@@ -582,20 +576,14 @@ export function Home() {
           <div className="w-full md:max-w-[350px]">
             {/* 邮箱域名后缀选择 */}
             <div className="mb-4">
-              <div className="mb-3 font-semibold text-[#edf6ef]">
-                {t("Domain")}
-              </div>
+              <div className="mb-3 font-semibold">{t("Domain")}</div>
               <select
                 value={selectedDomain}
                 onChange={(e) => setSelectedDomain(e.target.value)}
-                className="w-full p-2.5 rounded-xl bg-[#101e17] text-[#edf6ef] border border-[#aedbb9]/18 focus:border-[#34d399] focus:outline-none"
+                className="w-full p-2.5 rounded-md bg-white/10 text-white border border-cyan-50/20"
               >
                 {config.emailDomain.map((domain) => (
-                  <option
-                    key={domain}
-                    value={domain}
-                    className="bg-[#0e1b13] text-[#edf6ef]"
-                  >
+                  <option key={domain} value={domain} className="text-black">
                     @{domain}
                   </option>
                 ))}
@@ -603,12 +591,10 @@ export function Home() {
             </div>
             {config.turnstileEnabled && (
               <div className="text-sm relative mb-4">
-                <div className="mb-3 font-semibold text-[#edf6ef]">
-                  {t("Validater")}
-                </div>
-                <div className="[&_iframe]:!w-full h-[65px] max-w-full bg-[#101e17] rounded-lg overflow-hidden">
+                <div className="mb-3 font-semibold">{t("Validater")}</div>
+                <div className="[&_iframe]:!w-full h-[65px] max-w-full bg-gray-700">
                   <Turnstile
-                    className="w-full border border-[#aedbb9]/15"
+                    className="w-full border border-cyan-50/20"
                     siteKey={config.turnstileKey}
                     onSuccess={setTurnstileToken}
                     options={{ theme: "dark", size: "flexible" }}
@@ -619,12 +605,12 @@ export function Home() {
             <button
               onClick={handleCreateAddress}
               disabled={config.turnstileEnabled && !turnstileToken}
-              className="py-2.5 rounded-xl w-full bg-cyan-600 hover:opacity-95 disabled:cursor-not-allowed disabled:bg-zinc-600"
+              className="py-2.5 rounded-md w-full bg-cyan-600 hover:opacity-90 disabled:cursor-not-allowed disabled:bg-zinc-500"
             >
               {t("Create temporary email")}
             </button>
             <p
-              className="mt-4 text-sm text-[#91bd86] hover:text-[#b9e5a7] transition-colors cursor-pointer"
+              className="mt-4 text-sm text-cyan-500 cursor-pointer"
               onClick={() => setShowPasswordModal(true)}
             >
               <PasswordIcon className="inline-block w-4 h-4 mr-2" />
